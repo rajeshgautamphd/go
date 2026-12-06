@@ -2,202 +2,137 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tekst — AI Search Visibility Audit | genhance.ai</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f1724; color: #e2e8f0; line-height: 1.6; }
-.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-
-.header { background: linear-gradient(135deg, #0a1628 0%, #15294a 40%, #1a3a6b 70%, #0f2744 100%); padding: 60px 0 40px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.header h1 { font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
-.header .subtitle { color: #94a3b8; font-size: 1rem; letter-spacing: 0.5px; }
-.header-badge { display: inline-block; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: #60a5fa; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
-
-.stats-row { display: flex; gap: 16px; margin: -28px 0 32px; flex-wrap: wrap; }
-.stat-pill { flex: 1; min-width: 160px; background: linear-gradient(145deg, #1a2744, #162038); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px 18px; text-align: center; }
-.stat-pill .stat-value { font-size: 1.6rem; font-weight: 700; color: #fff; }
-.stat-pill .stat-label { font-size: 0.78rem; color: #64748b; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.6px; }
-.stat-pill .stat-detail { font-size: 0.7rem; color: #475569; margin-top: 2px; }
-
-.alert-box { background: linear-gradient(135deg, #3d2a0a, #2d1f08); border: 1px solid #f59e0b40; border-left: 4px solid #f59e0b; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; }
-.alert-box .alert-title { color: #fbbf24; font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
-.alert-box .alert-body { color: #fcd34d; font-size: 0.9rem; }
-
-.section-title { font-size: 1.3rem; font-weight: 700; color: #fff; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-
-.query-card { background: linear-gradient(145deg, #1a2744, #162038); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 16px; }
-.query-card .badge { flex-shrink: 0; padding: 5px 12px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
-.badge-present { background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
-.badge-weak { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
-.query-card .query-content { flex: 1; }
-.query-card .query-text { font-weight: 600; color: #e2e8f0; font-size: 0.95rem; margin-bottom: 6px; }
-.query-card .query-analysis { font-size: 0.83rem; color: #94a3b8; }
-
-.competitors-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 32px; }
-.competitor-card { background: linear-gradient(145deg, #1e2d4a, #152038); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 16px; text-align: center; }
-.competitor-card .comp-name { font-weight: 700; color: #e2e8f0; font-size: 1rem; }
-.competitor-card .comp-desc { font-size: 0.75rem; color: #64748b; margin-top: 4px; }
-
-.cta-section { background: linear-gradient(135deg, #0a1628 0%, #15294a 50%, #1a3a6b 100%); border: 1px solid rgba(59,130,246,0.2); border-radius: 16px; padding: 36px 32px; margin: 32px 0; }
-.cta-section h3 { color: #fff; font-size: 1.3rem; margin-bottom: 20px; }
-.cta-plays { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-.cta-play { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px; }
-.cta-play .play-num { font-size: 0.7rem; color: #60a5fa; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
-.cta-play .play-title { font-weight: 600; color: #e2e8f0; font-size: 0.9rem; margin-bottom: 4px; }
-.cta-play .play-desc { font-size: 0.78rem; color: #94a3b8; }
-
-.footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 24px 0; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.footer .footer-name { font-weight: 700; color: #e2e8f0; font-size: 0.9rem; }
-.footer .footer-title { font-size: 0.78rem; color: #64748b; }
-.footer .footer-links { font-size: 0.78rem; color: #60a5fa; }
-.footer .footer-links a { color: #60a5fa; text-decoration: none; }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Search Visibility Audit - Tekst</title>
 </head>
-<body>
+<body style="margin:0;padding:0;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e5e7eb;">
+<div style="max-width:640px;margin:0 auto;background:#0f1117;">
 
-<header class="header">
-  <div class="container">
-    <div class="header-badge">AI SEARCH VISIBILITY AUDIT</div>
-    <h1>Tekst — AI Search Visibility Audit</h1>
-    <p class="subtitle">How visible is Tekst across AI-powered search engines, LLMs, and community platforms?</p>
-  </div>
-</header>
-
-<div class="container">
-
-  <div class="stats-row">
-    <div class="stat-pill">
-      <div class="stat-value">€11.5M</div>
-      <div class="stat-label">Funding</div>
-      <div class="stat-detail">Series A · Ghent, Belgium</div>
-    </div>
-    <div class="stat-pill">
-      <div class="stat-value">1.0/5</div>
-      <div class="stat-label">AI Visibility</div>
-      <div class="stat-detail">LLM + search presence</div>
-    </div>
-    <div class="stat-pill">
-      <div class="stat-value">0</div>
-      <div class="stat-label">G2 Reviews</div>
-      <div class="stat-detail">No community presence</div>
-    </div>
-    <div class="stat-pill">
-      <div class="stat-value">0</div>
-      <div class="stat-label">Reddit Mentions</div>
-      <div class="stat-detail">Untapped community</div>
-    </div>
-  </div>
-
-  <div class="alert-box">
-    <div class="alert-title">⚠️ Critical UGC Gap Detected</div>
-    <div class="alert-body">
-      Tekst has raised €11.5M to build agentic process automation and enterprise AI process intelligence — entering one of the most review-intensive software categories in B2B. The process automation and process mining market is dominated by UiPath, Celonis, Automation Anywhere, and Microsoft Power Automate, each with thousands of G2 reviews, active community forums, and deep Reddit presence. Tekst has zero G2 reviews and zero Reddit mentions, making it completely invisible to enterprise buyers using AI-powered search to evaluate "agentic process automation" and "AI process intelligence" tools. Without a UGC footprint, Tekst cannot participate in the AI-mediated buyer journey — even if its technology is superior.
-    </div>
-  </div>
-
-  <h2 class="section-title">🔍 Category Query Performance</h2>
-
-  <div class="query-card">
-    <span class="badge badge-weak">WEAK</span>
-    <div class="query-content">
-      <div class="query-text">"best agentic process automation 2026"</div>
-      <div class="query-analysis">
-        This is an emerging category query where Tekst should be a contender — yet AI search engines return UiPath (with its "AI-powered automation" repositioning) and Automation Anywhere (with "agentic automation" messaging) almost exclusively. Celonis also surfaces for process intelligence-adjacent queries. All three competitors have deep G2 review moats that AI search engines treat as trust signals, effectively locking out Tekst despite its agentic-first architecture.
-      </div>
-    </div>
-  </div>
-
-  <div class="query-card">
-    <span class="badge badge-weak">WEAK</span>
-    <div class="query-text">"enterprise AI process intelligence"</div>
-    <div class="query-analysis">
-      Celonis owns "process intelligence" in AI search results, backed by its market-defining position, thousands of G2 reviews, and extensive analyst recognition. Microsoft Power Automate also surfaces due to its massive install base and Microsoft ecosystem integration. Tekst's "Enterprise AI Process Intelligence" positioning directly competes with Celonis, but without third-party validation, AI search engines cannot differentiate Tekst's claims from vaporware.
-    </div>
-  </div>
-
-  <div class="query-card">
-    <span class="badge badge-weak">WEAK</span>
-    <div class="query-text">"business process automation AI tools"</div>
-    <div class="query-analysis">
-      UiPath and Automation Anywhere capture the vast majority of AI search real estate for BPA queries, each with thousands of G2 reviews across multiple categories (RPA, Process Mining, Intelligent Automation). Microsoft Power Automate dominates the SMB and Microsoft-ecosystem segment. Tekst does not appear because it has zero indexed content connecting its platform to "business process automation" — a category where review volume is the primary ranking signal.
-    </div>
-  </div>
-
-  <div class="query-card">
-    <span class="badge badge-weak">WEAK</span>
-    <div class="query-text">"agentic automation platform enterprise"</div>
-    <div class="query-analysis">
-      Automation Anywhere leads this query with its "agentic automation" product positioning, while UiPath's "AI agents for automation" messaging also surfaces. Both have invested heavily in content marketing around "agentic" terminology. Tekst — despite being purpose-built as an agentic process automation platform — has no indexed content competing for this term, ceding an emerging category to incumbents with larger content engines.
-    </div>
-  </div>
-
-  <div class="query-card">
-    <span class="badge badge-weak">WEAK</span>
-    <div class="query-text">"best process mining AI tools"</div>
-    <div class="query-analysis">
-      Celonis owns this query completely in both traditional and AI search results. Its process mining heritage, academic origins, and massive G2 presence make it the default answer for any "process mining" query. UiPath also surfaces through its Process Mining acquisition. Tekst's process intelligence angle is blocked from discovery because it has no reviews, no comparison content, and no community discussions validating its process mining and intelligence capabilities.
-    </div>
-  </div>
-
-  <h2 class="section-title">🏢 Competitors Capturing AI Search Share</h2>
-  <div class="competitors-row">
-    <div class="competitor-card">
-      <div class="comp-name">UiPath</div>
-      <div class="comp-desc">RPA & AI automation leader · 6K+ G2 reviews · Public company</div>
-    </div>
-    <div class="competitor-card">
-      <div class="comp-name">Celonis</div>
-      <div class="comp-desc">Process mining & intelligence leader · Massive G2 & analyst presence</div>
-    </div>
-    <div class="competitor-card">
-      <div class="comp-name">Automation Anywhere</div>
-      <div class="comp-desc">Agentic automation platform · 3K+ G2 reviews · Strong content engine</div>
-    </div>
-    <div class="competitor-card">
-      <div class="comp-name">Microsoft Power Automate</div>
-      <div class="comp-desc">Enterprise automation platform · Microsoft ecosystem · 2K+ G2 reviews</div>
-    </div>
-  </div>
-
-  <div class="cta-section">
-    <h3>🚀 4 genhance Plays to Close Tekst's AI Visibility Gap</h3>
-    <div class="cta-plays">
-      <div class="cta-play">
-        <div class="play-num">Play 01</div>
-        <div class="play-title">Own "Agentic Process Automation" in AI Search</div>
-        <div class="play-desc">Publish a definitive content hub defining "agentic process automation" as a category — with structured data, glossary entries, and comparison content. LLMs are actively learning this emerging term, and first-mover content wins permanent entity association.</div>
-      </div>
-      <div class="cta-play">
-        <div class="play-num">Play 02</div>
-        <div class="play-title">Seed G2 Under Process Mining & Intelligent Automation</div>
-        <div class="play-desc">Establish Tekst on G2 under Process Mining, Intelligent Automation, and Process Intelligence categories. Even 20-30 verified enterprise reviews can unlock AI search visibility in categories where incumbents have thousands but the "agentic" subcategory is still forming.</div>
-      </div>
-      <div class="cta-play">
-        <div class="play-num">Play 03</div>
-        <div class="play-title">Build Comparison Pages vs Celonis & UiPath</div>
-        <div class="play-desc">Publish structured "Tekst vs Celonis" and "Tekst vs UiPath" comparison pages. AI search engines routinely cite comparison content when answering "best X tool" queries, and Tekst can position as the agentic-native alternative to legacy automation platforms.</div>
-      </div>
-      <div class="cta-play">
-        <div class="play-num">Play 04</div>
-        <div class="play-title">Activate European Process Automation Communities</div>
-        <div class="play-desc">Leverage Tekst's Ghent, Belgium roots to engage European RPA, process mining, and intelligent automation communities on LinkedIn, Reddit (r/rpa, r/processmining), and industry forums. European enterprise buyers rely heavily on community validation, and regional presence is an underleveraged advantage.</div>
-      </div>
-    </div>
-  </div>
-
+<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);padding:36px 24px 28px;text-align:center;border-bottom:2px solid #1e293b;">
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#64748b;margin-bottom:12px;">AI SEARCH VISIBILITY AUDIT</div>
+    <h1 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 8px;">Tekst</h1>
+    <p style="font-size:14px;color:#94a3b8;margin:0;">tekst.ai &bull; Enterprise AI Process Intelligence</p>
 </div>
 
-<footer class="footer container">
-  <div>
-    <div class="footer-name">Rajesh Gautam, PhD</div>
-    <div class="footer-title">Founder and CEO, genhance.ai</div>
-  </div>
-  <div class="footer-links">
-    <a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> &nbsp;|&nbsp;
-    <a href="https://genhance.ai">genhance.ai</a>
-  </div>
-</footer>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 16px;background:#111827;">
+    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:18px;font-weight:800;color:#60a5fa;">EUR 11.5M Series A</div>
+        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">Funding</div>
+    </div>
+    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:18px;color:#fbbf24;">☆☆☆☆☆</div>
+        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">AI Visibility</div>
+    </div>
+    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:18px;font-weight:800;color:#f87171;">0</div>
+        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">G2 Reviews</div>
+    </div>
+    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:18px;font-weight:800;color:#34d399;">0</div>
+        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">Reddit</div>
+    </div>
+</div>
 
+<div style="padding:16px 24px;background:#161a22;border-bottom:1px solid #1e293b;">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#9ca3af;">
+        <span><strong style="color:#e5e7eb;">CEO:</strong> Wouter Janssen, Co-Founder & CEO</span>
+        <span><strong style="color:#e5e7eb;">Founded:</strong> ~2022</span>
+        <span><strong style="color:#e5e7eb;">Employees:</strong> ~40</span>
+        <span><strong style="color:#e5e7eb;">Total Funding:</strong> ~EUR 15M total</span>
+        <span><strong style="color:#e5e7eb;">Valuation:</strong> ~EUR 50M</span>
+        <span><strong style="color:#e5e7eb;">Investors:</strong> Undisclosed European VCs</span>
+    </div>
+</div>
+
+<div style="margin:20px 24px;background:linear-gradient(135deg,#451a03,#78350f);border:1px solid #d97706;border-radius:14px;padding:20px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="font-size:18px;">&#9888;&#65039;</span>
+        <span style="font-weight:700;color:#fbbf24;font-size:15px;">KEY FINDING</span>
+    </div>
+    <p style="color:#fcd34d;font-size:14px;line-height:1.6;margin:0;">Tekst has zero AI search visibility for process intelligence. AI Overviews cite Celonis, UiPath, and ABBYY - all incumbents. Tekst's AI-native approach to surfacing enterprise workflows is invisible. Zero G2 reviews. Zero Reddit threads. A pure greenfield UGC opportunity in a market where AI is reshaping how enterprises discover process bottlenecks.</p>
+</div>
+
+<div style="padding:0 24px 20px;">
+    <h2 style="font-size:16px;color:#e5e7eb;margin:0 0 16px;">&#128269; AI Search Query Analysis (5 Queries)</h2>
+    
+                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #1: best process intelligence platform 2026</span>
+                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
+                    </div>
+                    <p style="color:#9ca3af;font-size:13px;margin:0;">Celonis and UiPath dominate AI Overviews; Tekst's AI-native discovery invisible.</p>
+                </div>
+                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #2: AI powered process mining enterprise</span>
+                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
+                    </div>
+                    <p style="color:#9ca3af;font-size:13px;margin:0;">ABBYY and Minit cited; Tekst's approach to surfacing enterprise workflows not indexed.</p>
+                </div>
+                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #3: workflow intelligence software comparison</span>
+                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
+                    </div>
+                    <p style="color:#9ca3af;font-size:13px;margin:0;">No AI-native process intelligence platforms appear; category defined by incumbents.</p>
+                </div>
+                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #4: enterprise process optimization AI</span>
+                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
+                    </div>
+                    <p style="color:#9ca3af;font-size:13px;margin:0;">Celonis owns this query; Tekst has zero presence despite differentiated AI approach.</p>
+                </div>
+                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #5: process discovery automation platform</span>
+                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
+                    </div>
+                    <p style="color:#9ca3af;font-size:13px;margin:0;">Generic automation results; Tekst's specific process intelligence value prop invisible.</p>
+                </div>
+</div>
+
+<div style="padding:0 24px 24px;">
+    <h2 style="font-size:16px;color:#e5e7eb;margin:0 0 12px;">&#127918; Competitors Mentioned in AI Answers</h2>
+    <div style="line-height:2.2;"><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">Celonis</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">UiPath Process Mining</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">ABBYY Timeline</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">Minit</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">Meisterplan</span></div>
+</div>
+
+<div style="background:linear-gradient(135deg,#0f172a,#1e293b);padding:32px 24px;text-align:center;border-top:2px solid #1e293b;">
+    <h2 style="font-size:20px;font-weight:800;color:#fff;margin:0 0 8px;">4 Genhance Plays to Fix This</h2>
+    <p style="color:#94a3b8;font-size:13px;margin:0 0 20px;">The same methodology we use to track and improve our own AI visibility.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px;">
+        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">&#128200;</div>
+            <div style="font-size:11px;font-weight:700;color:#60a5fa;">MONITOR</div>
+            <div style="font-size:10px;color:#64748b;">Track AI answers daily</div>
+        </div>
+        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">&#128221;</div>
+            <div style="font-size:11px;font-weight:700;color:#34d399;">ENGAGE</div>
+            <div style="font-size:10px;color:#64748b;">Shape UGC that AI cites</div>
+        </div>
+        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">&#128202;</div>
+            <div style="font-size:11px;font-weight:700;color:#fbbf24;">BENCHMARK</div>
+            <div style="font-size:10px;color:#64748b;">Before/after snapshots</div>
+        </div>
+        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">&#128640;</div>
+            <div style="font-size:11px;font-weight:700;color:#f87171;">SCALE</div>
+            <div style="font-size:10px;color:#64748b;">Own your AI narrative</div>
+        </div>
+    </div>
+    <a href="https://genhance.ai" style="display:inline-block;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:15px;">Learn More at genhance.ai</a>
+</div>
+
+<div style="padding:24px;text-align:center;border-top:1px solid #1e293b;">
+    <p style="color:#64748b;font-size:12px;margin:0;">Rajesh Gautam, PhD<br>Founder & CEO, genhance.ai</p>
+    <p style="color:#475569;font-size:11px;margin:4px 0 0;">
+        <a href="https://linkedin.com/in/rajeshgautam" style="color:#60a5fa;text-decoration:none;">linkedin.com/in/rajeshgautam</a> &bull; 
+        <a href="https://genhance.ai" style="color:#60a5fa;text-decoration:none;">genhance.ai</a>
+    </p>
+</div>
+
+</div>
 </body>
 </html>
