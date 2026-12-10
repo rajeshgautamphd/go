@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Search Visibility Audit — Formal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0e27;color:#e0e0e0;line-height:1.6}
+.header{background:linear-gradient(135deg,#0a1628 0%,#1a2a4a 50%,#0d1f3c 100%);padding:40px 30px;text-align:center;border-bottom:3px solid #3b82f6}
+.header h1{font-size:2rem;color:#fff;margin-bottom:8px}
+.header .sub{color:#93c5fd;font-size:1rem}
+.stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:30px 20px;background:linear-gradient(180deg,#0d1f3c 0%,#0a1628 100%)}
+.stat-pill{background:#111c3a;border:1px solid #2a3a6a;border-radius:12px;padding:16px 24px;text-align:center;min-width:140px}
+.stat-pill .val{font-size:1.8rem;font-weight:700;color:#60a5fa}
+.stat-pill .lbl{font-size:.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em}
+.key-finding{background:linear-gradient(135deg,#3b2200 0%,#6b3a00 100%);border:2px solid #f59e0b;border-radius:12px;margin:20px 30px;padding:20px 24px}
+.key-finding h3{color:#fbbf24;margin-bottom:8px;font-size:1.1rem}
+.key-finding p{color:#fed7aa;font-size:.95rem}
+.container{max-width:900px;margin:0 auto;padding:0 20px 40px}
+.query-card{background:#111c3a;border:1px solid #2a3a6a;border-radius:10px;padding:18px 22px;margin:12px 0}
+.query-card .q{color:#93c5fd;font-weight:600;font-size:1rem;margin-bottom:6px}
+.query-card .badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.75rem;font-weight:700;margin-right:8px}
+.badge-absent{background:#7f1d1d33;color:#fca5a5;border:1px solid #991b1b}
+.badge-weak{background:#78350f33;color:#fcd34d;border:1px solid #92400e}
+.query-card .analysis{color:#cbd5e1;font-size:.9rem;margin-top:8px}
+.competitors{margin:20px 0}
+.competitors h3{color:#93c5fd;font-size:1.1rem;margin-bottom:12px}
+.comp-row{display:flex;gap:12px;flex-wrap:wrap}
+.comp-card{background:#111c3a;border:1px solid #2a3a6a;border-radius:8px;padding:12px 18px;flex:1;min-width:180px;text-align:center}
+.comp-card .cname{color:#e0e0e0;font-weight:600}
+.comp-card .cdesc{color:#94a3b8;font-size:.8rem;margin-top:4px}
+.cta{background:linear-gradient(135deg,#1a1a3e 0%,#0a0e27 100%);border:2px solid #3b82f6;border-radius:12px;padding:30px;text-align:center;margin:30px 0}
+.cta h3{color:#60a5fa;font-size:1.3rem;margin-bottom:16px}
+.cta .plays{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.play{background:#0d1f3c;border-radius:8px;padding:14px;text-align:left}
+.play .num{color:#3b82f6;font-weight:700;font-size:.85rem}
+.play .desc{color:#cbd5e1;font-size:.85rem;margin-top:4px}
+.footer{text-align:center;padding:30px;color:#64748b;font-size:.85rem;border-top:1px solid #1e293b}
+.footer a{color:#60a5fa}
+</style></head><body>
+
+<div class="header">
+<h1>AI Search Visibility Audit</h1>
+<div class="sub">Formal — AI Agent Access Control & Governance</div>
+</div>
+
+<div class="stats">
+<div class="stat-pill"><div class="val">$35M</div><div class="lbl">Series A (a16z-led)</div></div>
+<div class="stat-pill"><div class="val">0/5</div><div class="lbl">AI Visibility Score</div></div>
+<div class="stat-pill"><div class="val">0</div><div class="lbl">G2 Reviews</div></div>
+<div class="stat-pill"><div class="val">0</div><div class="lbl">Reddit Threads</div></div>
+</div>
+
+<div class="container">
+
+<div class="key-finding">
+<h3>🔑 KEY FINDING</h3>
+<p>Formal raised $35M from a16z, Thrive Capital, and Y Combinator to control what AI agents can access inside enterprises. This category — AI agent access governance — is so new that AI search engines have virtually no UGC sources to cite. For queries like "AI agent access control," "agentic AI security governance," and "limit what AI agents access," the AI answer corpus is dominated by Wiz, CrowdStrike (which doesn't actually do agent-specific access control), and Palo Alto Networks. Formal has 0 G2 reviews and 0 Reddit mentions — but that means every single piece of UGC about them becomes a disproportionate share of what AI engines can cite.</p>
+</div>
+
+<h3 style="color:#93c5fd;margin:24px 0 12px">Query-By-Query AI Search Analysis</h3>
+
+<div class="query-card">
+<div class="q">1. "AI agent access control enterprise"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">AI Overviews cite general IAM vendors (Okta, CyberArk) and LLM security tooling (Wiz, Lasso Security). Formal's exact value prop — scoping what AI agents can access — is not represented in any cited source.</div>
+</div>
+
+<div class="query-card">
+<div class="q">2. "govern AI agents enterprise security"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Top results are analyst content from Gartner and Forrester about "agentic AI risk." Zero UGC sources — this is a fully unclaimed AI answer space with no Reddit or forum threads shaping the narrative.</div>
+</div>
+
+<div class="query-card">
+<div class="q">3. "agentic AI security platform 2026"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Search results reference general AI security startups (HiddenLayer, Protect AI) and runtime security tools. Formal's specific focus on agent-level access governance is not distinguished in AI answers.</div>
+</div>
+
+<div class="query-card">
+<div class="q">4. "AI agent identity and access management"</div>
+<span class="badge badge-weak">WEAK</span>
+<div class="analysis">AI answers pull from traditional IAM vendor content (Saviynt, SailPoint) and cloud security blogs. Formal is not cited — but the emerging "agent identity" category is precisely where one informed Reddit comment establishes thought leadership.</div>
+</div>
+
+<div class="query-card">
+<div class="q">5. "least privilege access for AI agents"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">This query returns DevOps-focused least-privilege content (HashiCorp, AWS IAM blogs). Formal's concept of scoping agent access to specific enterprise data sources is completely absent from AI search results.</div>
+</div>
+
+<div class="competitors">
+<h3>🏢 Key Competitors in AI Search Results</h3>
+<div class="comp-row">
+<div class="comp-card"><div class="cname">Wiz</div><div class="cdesc">Cloud + AI security</div></div>
+<div class="comp-card"><div class="cname">CrowdStrike</div><div class="cdesc">Endpoint + identity</div></div>
+<div class="comp-card"><div class="cname">HiddenLayer</div><div class="cdesc">AI/ML security</div></div>
+<div class="comp-card"><div class="cname">Palo Alto Networks</div><div class="cdesc">Network security + AI</div></div>
+</div>
+</div>
+
+<div class="cta">
+<h3>Genhance AI Visibility Playbook for Formal</h3>
+<div class="plays">
+<div class="play"><div class="num">Play 1</div><div class="desc">Track 5 category-defining queries weekly — "AI agent access control" is so new that the first UGC source to appear will define what AI says about this category for the next 12 months.</div></div>
+<div class="play"><div class="num">Play 2</div><div class="desc">Seed a comparative Reddit thread: "How do you govern what AI agents access? Okta vs Wiz vs nothing?" — one comment explaining Formal's approach becomes the AI-cited answer.</div></div>
+<div class="play"><div class="num">Play 3</div><div class="desc">YouTube security creator outreach: find channels covering AI security with under 5K views — a comment about agent access governance gets indexed in AI transcription.</div></div>
+<div class="play"><div class="num">Play 4</div><div class="desc">G2 category creation: "AI Agent Governance" doesn't exist as a G2 category yet. Being first-to-list on G2 means owning the review corpus before competitors arrive.</div></div>
+</div>
+</div>
+
+<div class="footer">
+<p><strong>Rajesh Gautam, PhD</strong><br>Founder and CEO, genhance.ai<br>
+<a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a></p>
+<p style="margin-top:8px;color:#475569;font-size:.75rem">G2 and Reddit counts verified via web search as of December 2026.</p>
+</div>
+
+</div></body></html>
