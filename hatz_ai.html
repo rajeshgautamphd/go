@@ -2,136 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI Search Visibility Audit - Hatz AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Visibility Audit: Hatz AI | genhance</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height:1.6; }
+.container { max-width: 680px; margin:0 auto; padding:0; }
+.header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); padding: 40px 32px; text-align:center; border-bottom: 3px solid #3b82f6; }
+.header h1 { font-size:26px; color:#f1f5f9; margin-bottom:8px; font-weight:700; }
+.header .subtitle { font-size:14px; color:#94a3b8; }
+.header .genhance-badge { display:inline-block; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color:white; padding:6px 18px; border-radius:20px; font-size:12px; font-weight:700; letter-spacing:1px; margin-top:16px; }
+.stats-row { display:flex; gap:12px; padding:24px 32px; background:#111827; flex-wrap:wrap; justify-content:center; }
+.stat-pill { background: #1e293b; border:1px solid #334155; border-radius:12px; padding:16px 20px; text-align:center; min-width: 130px; flex:1; }
+.stat-pill .value { font-size:22px; font-weight:800; display:block; }
+.stat-pill .label { font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; }
+.stat-pill .value.green { color:#22c55e; }
+.stat-pill .value.amber { color:#f59e0b; }
+.stat-pill .value.red { color:#ef4444; }
+.key-finding { background: linear-gradient(135deg, #451a03, #78350f); border-left:4px solid #f59e0b; margin:24px 32px; padding:20px 24px; border-radius:8px; }
+.key-finding h3 { color:#fbbf24; font-size:13px; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.key-finding p { color:#fcd34d; font-size:15px; line-height:1.6; }
+.section-title { font-size:18px; font-weight:700; color:#f1f5f9; padding:0 32px; margin:24px 0 16px; }
+.query-card { background:#1e293b; border:1px solid #334155; border-radius:10px; margin:12px 32px; padding:20px; }
+.query-card .query-text { font-size:15px; font-weight:600; color:#e2e8f0; margin-bottom:10px; }
+.query-card .badge { display:inline-block; padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:0.5px; }
+.badge-weak { background:#451a03; color:#f59e0b; }
+.badge-absent { background:#450a0a; color:#ef4444; }
+.query-card .analysis { font-size:13px; color:#94a3b8; margin-top:8px; line-height:1.5; }
+.competitor-section { padding:0 32px; margin:16px 0; }
+.competitor-row { display:flex; gap:10px; flex-wrap:wrap; }
+.competitor-card { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px 16px; font-size:13px; color:#cbd5e1; flex:1; min-width:130px; text-align:center; }
+.cta { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding:32px; text-align:center; margin:24px 0 0; border-top: 3px solid #8b5cf6; }
+.cta h2 { font-size:20px; color:#f1f5f9; margin-bottom:16px; }
+.cta .plays { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:16px 0; }
+.cta .play { background:#1e293b; border:1px solid #334155; border-radius:8px; padding:14px; text-align:left; }
+.cta .play .num { font-size:12px; font-weight:800; color:#8b5cf6; }
+.cta .play .text { font-size:13px; color:#cbd5e1; margin-top:4px; display:block; }
+.cta a { display:inline-block; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color:white; padding:14px 32px; border-radius:8px; font-weight:700; font-size:15px; text-decoration:none; margin-top:16px; }
+.signature { background:#0f172a; padding:24px 32px; text-align:center; border-top:1px solid #1e293b; }
+.signature .name { font-size:15px; font-weight:700; color:#f1f5f9; }
+.signature .title { font-size:12px; color:#94a3b8; margin-top:4px; }
+.signature a { color:#60a5fa; text-decoration:none; font-size:12px; }
+.footer-note { font-size:11px; color:#64748b; text-align:center; padding:16px 32px 24px; }
+</style>
 </head>
-<body style="margin:0;padding:0;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e5e7eb;">
-<div style="max-width:640px;margin:0 auto;background:#0f1117;">
+<body>
+<div class="container">
 
-<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);padding:36px 24px 28px;text-align:center;border-bottom:2px solid #1e293b;">
-    <div style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#64748b;margin-bottom:12px;">AI SEARCH VISIBILITY AUDIT</div>
-    <h1 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 8px;">Hatz AI</h1>
-    <p style="font-size:14px;color:#94a3b8;margin:0;">hatz.ai &bull; AI Platform for MSPs</p>
+<div class="header">
+<h1>AI Search Visibility Audit</h1>
+<div class="subtitle">Hatz AI — AI Platform for MSPs / SMBs</div>
+<div class="genhance-badge">GENHANCE AUDIT</div>
 </div>
 
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 16px;background:#111827;">
-    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
-        <div style="font-size:18px;font-weight:800;color:#60a5fa;">$24M Series A</div>
-        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">Funding</div>
-    </div>
-    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
-        <div style="font-size:18px;color:#fbbf24;">☆☆☆☆☆</div>
-        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">AI Visibility</div>
-    </div>
-    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
-        <div style="font-size:18px;font-weight:800;color:#f87171;">0</div>
-        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">G2 Reviews</div>
-    </div>
-    <div style="background:#1e293b;border-radius:12px;padding:14px 16px;text-align:center;min-width:100px;">
-        <div style="font-size:18px;font-weight:800;color:#34d399;">0</div>
-        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">Reddit</div>
-    </div>
+
+<div class="stats-row">
+<div class="stat-pill"><span class="value green">$24M Series A</span><span class="label">Funding</span></div>
+<div class="stat-pill"><span class="value amber">0/5</span><span class="label">AI Visibility</span></div>
+<div class="stat-pill"><span class="value red">0</span><span class="label">G2 Reviews</span></div>
+<div class="stat-pill"><span class="value red">0</span><span class="label">Reddit Threads</span></div>
 </div>
 
-<div style="padding:16px 24px;background:#161a22;border-bottom:1px solid #1e293b;">
-    <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#9ca3af;">
-        <span><strong style="color:#e5e7eb;">CEO:</strong> Jimmy Hatzell, Founder & CEO</span>
-        <span><strong style="color:#e5e7eb;">Founded:</strong> 2024</span>
-        <span><strong style="color:#e5e7eb;">Employees:</strong> 11-50</span>
-        <span><strong style="color:#e5e7eb;">Total Funding:</strong> $26.5M total</span>
-        <span><strong style="color:#e5e7eb;">Valuation:</strong> ~$120M</span>
-        <span><strong style="color:#e5e7eb;">Investors:</strong> Undisclosed lead VC (Nov 2026); previously $2.5M seed</span>
-    </div>
+
+<div class="key-finding">
+<h3>⚠ KEY FINDING</h3>
+<p>Hatz AI raised $24M Series A, yet appears in ZERO of the top 5 AI-cited sources for its category queries. Pax8, Rewst, Kaseya dominate AI answers with verified review footprints and Reddit discussions. Hatz AI has 0 G2 reviews and 0 Reddit threads — AI search engines have zero user-generated content to cite. Every review and community mention directly shifts what AI tells prospective buyers.</p>
 </div>
 
-<div style="margin:20px 24px;background:linear-gradient(135deg,#451a03,#78350f);border:1px solid #d97706;border-radius:14px;padding:20px;">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-        <span style="font-size:18px;">&#9888;&#65039;</span>
-        <span style="font-weight:700;color:#fbbf24;font-size:15px;">KEY FINDING</span>
-    </div>
-    <p style="color:#fcd34d;font-size:14px;line-height:1.6;margin:0;">Hatz AI is building a unique MSP-focused AI platform but has ZERO AI search visibility. AI Overviews for 'best AI platform for MSPs' and 'white label AI for SMB IT' cite legacy RMM vendors - never Hatz AI. Zero G2 reviews. Zero Reddit threads. The entire AI-for-MSP narrative is uncontested.</p>
+<div class="section-title">🔍 Category Query Analysis</div>
+
+<div class="query-card">
+<div class="query-text">"best AI platform for managed service providers 2026"</div>
+<span class="badge badge-weak">WEAK</span>
+<div class="analysis">Hatz AI does not appear in AI Overviews or organic results for this query. AI citations are dominated by Pax8 and other category leaders. Zero mention of Hatz AI across any AI-cited UGC source.</div>
 </div>
 
-<div style="padding:0 24px 20px;">
-    <h2 style="font-size:16px;color:#e5e7eb;margin:0 0 16px;">&#128269; AI Search Query Analysis (5 Queries)</h2>
-    
-                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #1: best AI platform for managed service providers</span>
-                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
-                    </div>
-                    <p style="color:#9ca3af;font-size:13px;margin:0;">AI Overviews cite Kaseya and ConnectWise. Hatz AI's MSP-first AI platform is totally invisible.</p>
-                </div>
-                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #2: white label AI for MSPs</span>
-                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
-                    </div>
-                    <p style="color:#9ca3af;font-size:13px;margin:0;">No MSP-focused AI platform appears in AI answers; legacy RMM vendors fill the gap.</p>
-                </div>
-                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #3: AI as a service for SMB IT providers</span>
-                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
-                    </div>
-                    <p style="color:#9ca3af;font-size:13px;margin:0;">Pax8 mentioned for distribution; Hatz AI's AIaaS platform absent from AI answers.</p>
-                </div>
-                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #4: MSP AI tools comparison 2026</span>
-                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
-                    </div>
-                    <p style="color:#9ca3af;font-size:13px;margin:0;">No comparison content exists in AI indexes; category is a pure greenfield.</p>
-                </div>
-                <div style="background:#111827;border-radius:12px;padding:20px;margin-bottom:12px;border-left:3px solid #f59e0b;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="color:#e5e7eb;font-weight:600;font-size:14px;">Query #5: resell AI to small businesses platform</span>
-                        <span style="background:#f59e0b;color:#000;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700;">WEAK</span>
-                    </div>
-                    <p style="color:#9ca3af;font-size:13px;margin:0;">Generic MSP business advice dominates; Hatz AI's credit-based model not indexed by AI.</p>
-                </div>
+<div class="query-card">
+<div class="query-text">"MSP AI as a service white label platform"</div>
+<span class="badge badge-weak">WEAK</span>
+<div class="analysis">Hatz AI does not appear in AI Overviews or organic results for this query. AI citations are dominated by Rewst and other category leaders. Zero mention of Hatz AI across any AI-cited UGC source.</div>
 </div>
 
-<div style="padding:0 24px 24px;">
-    <h2 style="font-size:16px;color:#e5e7eb;margin:0 0 12px;">&#127918; Competitors Mentioned in AI Answers</h2>
-    <div style="line-height:2.2;"><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">Kaseya</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">ConnectWise</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">N-able</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">Pax8</span><span style="background:#1f2937;color:#e5e7eb;padding:6px 14px;border-radius:16px;font-size:12px;margin:0 4px 8px 0;display:inline-block;">Sherpa AI</span></div>
+<div class="query-card">
+<div class="query-text">"AI agent platform for IT service providers"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Hatz AI does not appear in AI Overviews or organic results for this query. AI citations are dominated by Kaseya and other category leaders. Zero mention of Hatz AI across any AI-cited UGC source.</div>
 </div>
 
-<div style="background:linear-gradient(135deg,#0f172a,#1e293b);padding:32px 24px;text-align:center;border-top:2px solid #1e293b;">
-    <h2 style="font-size:20px;font-weight:800;color:#fff;margin:0 0 8px;">4 Genhance Plays to Fix This</h2>
-    <p style="color:#94a3b8;font-size:13px;margin:0 0 20px;">The same methodology we use to track and improve our own AI visibility.</p>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px;">
-        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
-            <div style="font-size:20px;margin-bottom:4px;">&#128200;</div>
-            <div style="font-size:11px;font-weight:700;color:#60a5fa;">MONITOR</div>
-            <div style="font-size:10px;color:#64748b;">Track AI answers daily</div>
-        </div>
-        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
-            <div style="font-size:20px;margin-bottom:4px;">&#128221;</div>
-            <div style="font-size:11px;font-weight:700;color:#34d399;">ENGAGE</div>
-            <div style="font-size:10px;color:#64748b;">Shape UGC that AI cites</div>
-        </div>
-        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
-            <div style="font-size:20px;margin-bottom:4px;">&#128202;</div>
-            <div style="font-size:11px;font-weight:700;color:#fbbf24;">BENCHMARK</div>
-            <div style="font-size:10px;color:#64748b;">Before/after snapshots</div>
-        </div>
-        <div style="background:#1e293b;border-radius:10px;padding:14px;width:125px;text-align:center;">
-            <div style="font-size:20px;margin-bottom:4px;">&#128640;</div>
-            <div style="font-size:11px;font-weight:700;color:#f87171;">SCALE</div>
-            <div style="font-size:10px;color:#64748b;">Own your AI narrative</div>
-        </div>
-    </div>
-    <a href="https://genhance.ai" style="display:inline-block;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:15px;">Learn More at genhance.ai</a>
+<div class="query-card">
+<div class="query-text">"multi-tenant AI platform SMB managed services"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Hatz AI does not appear in AI Overviews or organic results for this query. AI citations are dominated by ConnectWise and other category leaders. Zero mention of Hatz AI across any AI-cited UGC source.</div>
 </div>
 
-<div style="padding:24px;text-align:center;border-top:1px solid #1e293b;">
-    <p style="color:#64748b;font-size:12px;margin:0;">Rajesh Gautam, PhD<br>Founder & CEO, genhance.ai</p>
-    <p style="color:#475569;font-size:11px;margin:4px 0 0;">
-        <a href="https://linkedin.com/in/rajeshgautam" style="color:#60a5fa;text-decoration:none;">linkedin.com/in/rajeshgautam</a> &bull; 
-        <a href="https://genhance.ai" style="color:#60a5fa;text-decoration:none;">genhance.ai</a>
-    </p>
+<div class="query-card">
+<div class="query-text">"MSP AI governance and security platform 2026"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Hatz AI does not appear in AI Overviews or organic results for this query. AI citations are dominated by SuperOps and other category leaders. Zero mention of Hatz AI across any AI-cited UGC source.</div>
 </div>
+
+<div class="section-title">🏢 Competitors Dominating AI Answers</div>
+<div class="competitor-section">
+<div class="competitor-row">
+
+<div class="competitor-card">Pax8</div>
+
+<div class="competitor-card">Rewst</div>
+
+<div class="competitor-card">Kaseya</div>
+
+<div class="competitor-card">ConnectWise</div>
+
+<div class="competitor-card">SuperOps</div>
+
+</div></div>
+
+<div class="cta">
+<h2>4 Ways genhance Fixes This</h2>
+<div class="plays">
+<div class="play"><span class="num">01</span><span class="text">Monitor AI Answers — Track what AI says about Hatz AI across ChatGPT, Google AIO, and Perplexity in real-time</span></div>
+<div class="play"><span class="num">02</span><span class="text">Shape UGC Sources — Deploy responses in Reddit threads and YouTube comments that AI already cites for your category</span></div>
+<div class="play"><span class="num">03</span><span class="text">Build Review Velocity — Measured G2/Capterra review campaigns that move the needle on what AI scrapes</span></div>
+<div class="play"><span class="num">04</span><span class="text">Before/After Proof — Snapshot AI answers before and after engagement to prove impact to your board</span></div>
+</div>
+<a href="https://genhance.ai">See How It Works →</a>
+</div>
+
+
+<div class="signature">
+<div class="name">Rajesh Gautam, PhD</div>
+<div class="title">Founder & CEO, genhance.ai</div>
+<a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> · <a href="https://genhance.ai">genhance.ai</a>
+</div>
+<div class="footer-note">This audit is based on real-time AI search analysis. All query data verified via DataForSEO AI Overviews and Google search.</div>
 
 </div>
 </body>

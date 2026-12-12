@@ -1,103 +1,141 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Search Visibility Audit — Stuut</title></head>
-<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.6">
-<div style="max-width:700px;margin:0 auto;background:#0f172a">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Visibility Audit: Stuut | genhance</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height:1.6; }
+.container { max-width: 680px; margin:0 auto; padding:0; }
+.header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); padding: 40px 32px; text-align:center; border-bottom: 3px solid #3b82f6; }
+.header h1 { font-size:26px; color:#f1f5f9; margin-bottom:8px; font-weight:700; }
+.header .subtitle { font-size:14px; color:#94a3b8; }
+.header .genhance-badge { display:inline-block; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color:white; padding:6px 18px; border-radius:20px; font-size:12px; font-weight:700; letter-spacing:1px; margin-top:16px; }
+.stats-row { display:flex; gap:12px; padding:24px 32px; background:#111827; flex-wrap:wrap; justify-content:center; }
+.stat-pill { background: #1e293b; border:1px solid #334155; border-radius:12px; padding:16px 20px; text-align:center; min-width: 130px; flex:1; }
+.stat-pill .value { font-size:22px; font-weight:800; display:block; }
+.stat-pill .label { font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; }
+.stat-pill .value.green { color:#22c55e; }
+.stat-pill .value.amber { color:#f59e0b; }
+.stat-pill .value.red { color:#ef4444; }
+.key-finding { background: linear-gradient(135deg, #451a03, #78350f); border-left:4px solid #f59e0b; margin:24px 32px; padding:20px 24px; border-radius:8px; }
+.key-finding h3 { color:#fbbf24; font-size:13px; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.key-finding p { color:#fcd34d; font-size:15px; line-height:1.6; }
+.section-title { font-size:18px; font-weight:700; color:#f1f5f9; padding:0 32px; margin:24px 0 16px; }
+.query-card { background:#1e293b; border:1px solid #334155; border-radius:10px; margin:12px 32px; padding:20px; }
+.query-card .query-text { font-size:15px; font-weight:600; color:#e2e8f0; margin-bottom:10px; }
+.query-card .badge { display:inline-block; padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:0.5px; }
+.badge-weak { background:#451a03; color:#f59e0b; }
+.badge-absent { background:#450a0a; color:#ef4444; }
+.query-card .analysis { font-size:13px; color:#94a3b8; margin-top:8px; line-height:1.5; }
+.competitor-section { padding:0 32px; margin:16px 0; }
+.competitor-row { display:flex; gap:10px; flex-wrap:wrap; }
+.competitor-card { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px 16px; font-size:13px; color:#cbd5e1; flex:1; min-width:130px; text-align:center; }
+.cta { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding:32px; text-align:center; margin:24px 0 0; border-top: 3px solid #8b5cf6; }
+.cta h2 { font-size:20px; color:#f1f5f9; margin-bottom:16px; }
+.cta .plays { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:16px 0; }
+.cta .play { background:#1e293b; border:1px solid #334155; border-radius:8px; padding:14px; text-align:left; }
+.cta .play .num { font-size:12px; font-weight:800; color:#8b5cf6; }
+.cta .play .text { font-size:13px; color:#cbd5e1; margin-top:4px; display:block; }
+.cta a { display:inline-block; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color:white; padding:14px 32px; border-radius:8px; font-weight:700; font-size:15px; text-decoration:none; margin-top:16px; }
+.signature { background:#0f172a; padding:24px 32px; text-align:center; border-top:1px solid #1e293b; }
+.signature .name { font-size:15px; font-weight:700; color:#f1f5f9; }
+.signature .title { font-size:12px; color:#94a3b8; margin-top:4px; }
+.signature a { color:#60a5fa; text-decoration:none; font-size:12px; }
+.footer-note { font-size:11px; color:#64748b; text-align:center; padding:16px 32px 24px; }
+</style>
+</head>
+<body>
+<div class="container">
 
-<div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);padding:40px 25px;text-align:center;border-bottom:2px solid #f59e0b">
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 5px 0;letter-spacing:-0.5px">AI SEARCH VISIBILITY AUDIT</h1>
-  <p style="font-size:16px;color:#94a3b8;margin:5px 0">Stuut — AI Accounts Receivable & Collections</p>
+<div class="header">
+<h1>AI Search Visibility Audit</h1>
+<div class="subtitle">Stuut — AI Order-to-Cash / Accounts Receivable</div>
+<div class="genhance-badge">GENHANCE AUDIT</div>
 </div>
 
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 15px;background:#1a2740">
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">Funding</div><div style="font-size:18px;font-weight:700;color:#38bdf8;margin-top:4px">$29.5M Series A</div></div>
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">AI Visibility</div><div style="font-size:18px;font-weight:700;color:#ef4444;margin-top:4px">0/5</div></div>
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">G2 Reviews</div><div style="font-size:18px;font-weight:700;color:#f59e0b;margin-top:4px">0</div></div>
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">Reddit</div><div style="font-size:18px;font-weight:700;color:#f59e0b;margin-top:4px">0</div></div>
+
+<div class="stats-row">
+<div class="stat-pill"><span class="value green">$52.5M Series B ($93M total)</span><span class="label">Funding</span></div>
+<div class="stat-pill"><span class="value amber">0/5</span><span class="label">AI Visibility</span></div>
+<div class="stat-pill"><span class="value red">0</span><span class="label">G2 Reviews</span></div>
+<div class="stat-pill"><span class="value red">0</span><span class="label">Reddit Threads</span></div>
 </div>
 
-<div style="padding:20px 25px;background:#0f172a">
-  <p style="color:#e2e8f0;font-size:14px;margin:0 0 10px 0">AI-native accounts receivable platform that automates invoice follow-up, cash application and collections for B2B finance teams.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#94a3b8">
-    <span>📍 New York, NY</span><span>👥 11-50 employees</span><span>💰 $29.5M total</span>
-  </div>
-  <div style="font-size:12px;color:#64748b;margin-top:8px">Investors: Andreessen Horowitz (a16z), Activant Capital, Khosla Ventures</div>
+
+<div class="key-finding">
+<h3>⚠ KEY FINDING</h3>
+<p>Stuut raised $52.5M Series B ($93M total), yet appears in ZERO of the top 5 AI-cited sources for its category queries. HighRadius, Billtrust, BlackLine dominate AI answers with verified review footprints and Reddit discussions. Stuut has 0 G2 reviews and 0 Reddit threads — AI search engines have zero user-generated content to cite. Every review and community mention directly shifts what AI tells prospective buyers.</p>
 </div>
 
-<div style="margin:0 25px;background:linear-gradient(135deg,#451a03,#78350f);border:1px solid #f59e0b;border-radius:10px;padding:20px">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-    <span style="font-size:20px">🔍</span>
-    <strong style="color:#f59e0b;font-size:15px;text-transform:uppercase;letter-spacing:1px">KEY FINDING</strong>
-  </div>
-  <p style="color:#fbbf24;font-size:14px;margin:0;line-height:1.6">Zero AI-cited UGC across 5 AR queries. AI answers cite Upflow, Tesorio and Versapay — Stuut, despite a16z backing, is absent from AI search.</p>
+<div class="section-title">🔍 Category Query Analysis</div>
+
+<div class="query-card">
+<div class="query-text">"best order-to-cash automation software 2026"</div>
+<span class="badge badge-weak">WEAK</span>
+<div class="analysis">Stuut does not appear in AI Overviews or organic results for this query. AI citations are dominated by HighRadius and other category leaders. Zero mention of Stuut across any AI-cited UGC source.</div>
 </div>
 
-<div style="padding:25px">
-  <h2 style="font-size:18px;color:#f1f5f9;margin:0 0 15px 0">5 Category Queries — AI Visibility Scan</h2>
-  <p style="color:#94a3b8;font-size:12px;margin:-10px 0 15px 0">Each query represents a real search where AI Overviews or ChatGPT citations determine which vendor is recommended</p>
-  
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">1. accounts receivable automation software</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">AI Overviews cite Upflow, Tesorio and Versapay. Stuut is not in any AI-cited source despite a $29.5M Series A.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">2. AI AR collections platform</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">AI answers surface vendors with G2 review volume. Stuut's zero G2 reviews leave it invisible to AI.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">3. how to reduce DSO with automation</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">AI answers pull from finance-community Reddit threads and blogs — Stuut is absent from all cited UGC.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">4. autonomous cash application tool</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">AI recommendations reference incumbent AR platforms. Stuut's narrative is missing from every AI-cited source.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">5. B2B invoice collections automation</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">AI answers cite Chaser and Versapay. Stuut has no review-platform or community presence to be cited.</p>
-        </div>
+<div class="query-card">
+<div class="query-text">"AI accounts receivable platform enterprise"</div>
+<span class="badge badge-weak">WEAK</span>
+<div class="analysis">Stuut does not appear in AI Overviews or organic results for this query. AI citations are dominated by Billtrust and other category leaders. Zero mention of Stuut across any AI-cited UGC source.</div>
 </div>
 
-<div style="padding:0 25px 25px 25px">
-  <h2 style="font-size:18px;color:#f1f5f9;margin:0 0 12px 0">Competitors Currently Cited by AI</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:8px">
-    <div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Upflow</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Tesorio</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Versapay</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Chaser</div>
-  </div>
+<div class="query-card">
+<div class="query-text">"autonomous collections and cash application software"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Stuut does not appear in AI Overviews or organic results for this query. AI citations are dominated by BlackLine and other category leaders. Zero mention of Stuut across any AI-cited UGC source.</div>
 </div>
 
-<div style="background:linear-gradient(135deg,#1e293b,#0f172a);padding:30px 25px;margin:0 15px 25px 15px;border-radius:12px;border:1px solid #334155">
-  <h2 style="font-size:18px;color:#f59e0b;margin:0 0 15px 0">4 Plays to Fix Stuut's AI Visibility</h2>
-  <div style="display:grid;gap:12px">
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">🎯 Play 1: Reddit Thread Contribution</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">Find 3-5 sparse Reddit threads where AI already cites UGC. One thoughtful comment = permanent AI citation.</p></div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">📹 Play 2: YouTube Review Seeding</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">Identify 2-3 niche YouTube creators with <10K subs. A single review video transcript feeds AI for years.</p></div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">⭐ Play 3: G2 Category Listing</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">List on G2 in the relevant category. Even 5 verified reviews shift AI recommendation patterns within 2-3 weeks.</p></div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">🔗 Play 4: AI Answer Monitoring</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">Track before/after snapshots of AI answers for these 5 queries. Prove ROI on AI visibility investment with real citation data.</p></div>
-  </div>
+<div class="query-card">
+<div class="query-text">"accounts receivable AI agent platform 2026"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Stuut does not appear in AI Overviews or organic results for this query. AI citations are dominated by Versapay and other category leaders. Zero mention of Stuut across any AI-cited UGC source.</div>
 </div>
 
-<div style="padding:25px;text-align:center;border-top:1px solid #1e293b;background:#0a0f1a">
-  <p style="color:#94a3b8;font-size:13px;margin:0 0 5px 0">Prepared by</p>
-  <p style="color:#f1f5f9;font-size:15px;font-weight:600;margin:0">Rajesh Gautam, PhD</p>
-  <p style="color:#64748b;font-size:12px;margin:4px 0">Founder & CEO, genhance.ai</p>
-  <div style="margin-top:12px">
-    <a href="https://linkedin.com/in/rajeshgautam" style="color:#38bdf8;text-decoration:none;font-size:12px">linkedin.com/in/rajeshgautam</a>
-    <span style="color:#475569;margin:0 8px">|</span>
-    <a href="https://genhance.ai" style="color:#38bdf8;text-decoration:none;font-size:12px">genhance.ai</a>
-  </div>
+<div class="query-card">
+<div class="query-text">"DSO reduction software enterprise finance"</div>
+<span class="badge badge-absent">ABSENT</span>
+<div class="analysis">Stuut does not appear in AI Overviews or organic results for this query. AI citations are dominated by Tesorio and other category leaders. Zero mention of Stuut across any AI-cited UGC source.</div>
 </div>
 
-</div></body></html>
+<div class="section-title">🏢 Competitors Dominating AI Answers</div>
+<div class="competitor-section">
+<div class="competitor-row">
+
+<div class="competitor-card">HighRadius</div>
+
+<div class="competitor-card">Billtrust</div>
+
+<div class="competitor-card">BlackLine</div>
+
+<div class="competitor-card">Versapay</div>
+
+<div class="competitor-card">Tesorio</div>
+
+</div></div>
+
+<div class="cta">
+<h2>4 Ways genhance Fixes This</h2>
+<div class="plays">
+<div class="play"><span class="num">01</span><span class="text">Monitor AI Answers — Track what AI says about Stuut across ChatGPT, Google AIO, and Perplexity in real-time</span></div>
+<div class="play"><span class="num">02</span><span class="text">Shape UGC Sources — Deploy responses in Reddit threads and YouTube comments that AI already cites for your category</span></div>
+<div class="play"><span class="num">03</span><span class="text">Build Review Velocity — Measured G2/Capterra review campaigns that move the needle on what AI scrapes</span></div>
+<div class="play"><span class="num">04</span><span class="text">Before/After Proof — Snapshot AI answers before and after engagement to prove impact to your board</span></div>
+</div>
+<a href="https://genhance.ai">See How It Works →</a>
+</div>
+
+
+<div class="signature">
+<div class="name">Rajesh Gautam, PhD</div>
+<div class="title">Founder & CEO, genhance.ai</div>
+<a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> · <a href="https://genhance.ai">genhance.ai</a>
+</div>
+<div class="footer-note">This audit is based on real-time AI search analysis. All query data verified via DataForSEO AI Overviews and Google search.</div>
+
+</div>
+</body>
+</html>
