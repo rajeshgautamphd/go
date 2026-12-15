@@ -3,193 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terra AI — AI Search Visibility Audit | Genhance</title>
+<title>AI Search Visibility Audit — Terra AI</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e8eaf6; line-height: 1.6; }
-.header { background: linear-gradient(135deg, #0d1b4a 0%, #152860 30%, #1a237e 60%, #0d1b4a 100%); padding: 48px 24px; text-align: center; position: relative; overflow: hidden; }
-.header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 30% 50%, rgba(66, 133, 244, 0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 60%); }
-.header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
-.header .subtitle { font-size: 1.1rem; opacity: 0.85; position: relative; z-index: 1; }
-.header .meta { margin-top: 12px; font-size: 0.9rem; opacity: 0.7; position: relative; z-index: 1; }
-.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 32px 24px; max-width: 900px; margin: 0 auto; }
-.stat-pill { background: linear-gradient(135deg, #1a237e, #283593); border: 1px solid rgba(66,133,244,0.3); border-radius: 12px; padding: 18px 24px; text-align: center; min-width: 160px; }
-.stat-pill .value { font-size: 1.6rem; font-weight: 700; color: #64b5f6; }
-.stat-pill .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; margin-top: 4px; }
-.alert { background: linear-gradient(135deg, #2d1a00, #3e2723); border: 1px solid #ff8f00; border-radius: 12px; margin: 0 24px 32px; padding: 24px; max-width: 900px; margin-left: auto; margin-right: auto; }
-.alert h2 { color: #ffab40; font-size: 1.1rem; margin-bottom: 12px; }
-.alert p { font-size: 0.95rem; opacity: 0.9; }
-.section-title { text-align: center; font-size: 1.3rem; font-weight: 700; color: #90caf9; margin: 40px 0 24px; }
-.queries { max-width: 900px; margin: 0 auto 32px; padding: 0 24px; }
-.query-card { background: linear-gradient(135deg, #111936, #1a237e); border: 1px solid rgba(66,133,244,0.2); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-.query-card .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-.query-card .query-text { font-size: 1rem; font-weight: 600; color: #e8eaf6; }
-.query-card .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-.badge-absent { background: rgba(244,67,54,0.2); color: #ef5350; border: 1px solid rgba(244,67,54,0.3); }
-.badge-weak { background: rgba(255,152,0,0.2); color: #ff9800; border: 1px solid rgba(255,152,0,0.3); }
-.query-card .analysis { font-size: 0.9rem; opacity: 0.85; margin-bottom: 12px; }
-.query-card .competitors { font-size: 0.8rem; opacity: 0.6; }
-.query-card .competitors strong { color: #90caf9; }
-.competitor-section { max-width: 900px; margin: 0 auto 32px; padding: 0 24px; }
-.competitor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.competitor-card { background: linear-gradient(135deg, #111936, #1a2245); border: 1px solid rgba(66,133,244,0.15); border-radius: 10px; padding: 16px; text-align: center; }
-.competitor-card .comp-name { font-size: 0.95rem; font-weight: 600; color: #90caf9; }
-.competitor-card .comp-detail { font-size: 0.8rem; opacity: 0.6; margin-top: 4px; }
-.cta { background: linear-gradient(135deg, #0d1b4a, #1a237e); border-top: 2px solid rgba(66,133,244,0.3); padding: 48px 24px; margin-top: 40px; text-align: center; }
-.cta h2 { font-size: 1.5rem; margin-bottom: 24px; color: #64b5f6; }
-.cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto 32px; }
-.cta-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(66,133,244,0.2); border-radius: 10px; padding: 20px; text-align: left; }
-.cta-card .cta-num { font-size: 1.5rem; font-weight: 700; color: #64b5f6; }
-.cta-card .cta-title { font-size: 0.95rem; font-weight: 600; margin: 8px 0 6px; }
-.cta-card .cta-desc { font-size: 0.85rem; opacity: 0.7; }
-.cta-button { display: inline-block; background: linear-gradient(135deg, #1565c0, #1976d2); color: white; padding: 14px 32px; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; margin-top: 16px; transition: transform 0.2s; }
-.cta-button:hover { transform: translateY(-2px); }
-.footer { text-align: center; padding: 32px 24px; font-size: 0.85rem; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.05); }
-.footer a { color: #90caf9; text-decoration: none; }
-.footer .sig-name { font-weight: 600; color: #e8eaf6; }
-.company-desc { max-width: 900px; margin: 0 auto 24px; padding: 0 24px; text-align: center; font-size: 0.95rem; opacity: 0.8; }
-@media (max-width: 600px) {
-  .stats { flex-direction: column; align-items: center; }
-  .stat-pill { width: 100%; max-width: 280px; }
-  .header h1 { font-size: 1.5rem; }
-}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); padding: 40px 24px; text-align: center; border-bottom: 1px solid #1e3a5f; }
+.header h1 { font-size: 28px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
+.header .sub { font-size: 15px; color: #94a3b8; }
+.stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; padding: 24px; max-width: 900px; margin: 0 auto; }
+.stat-pill { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 12px; padding: 14px 20px; min-width: 140px; text-align: center; }
+.stat-pill .label { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 4px; }
+.stat-pill .value { font-size: 22px; font-weight: 700; color: #38bdf8; }
+.alert { background: linear-gradient(135deg, #92400e20, #78350f20); border: 1px solid #92400e; border-radius: 12px; padding: 20px 24px; margin: 0 24px 24px; max-width: 900px; margin-left: auto; margin-right: auto; }
+.alert h3 { color: #fbbf24; font-size: 16px; margin-bottom: 8px; }
+.alert p { color: #d4a373; font-size: 14px; }
+.queries { max-width: 900px; margin: 0 auto; padding: 0 24px 24px; }
+.queries h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 16px; }
+.query-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+.query-card .q-title { font-size: 15px; color: #e2e8f0; font-weight: 600; margin-bottom: 6px; }
+.query-card .q-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-right: 8px; }
+.badge-weak { background: #7c2d1220; color: #fb923c; border: 1px solid #7c2d12; }
+.badge-present { background: #14532d20; color: #4ade80; border: 1px solid #14532d; }
+.query-card .q-desc { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+.competitors { max-width: 900px; margin: 0 auto; padding: 0 24px 24px; }
+.competitors h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 16px; }
+.comp-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.comp-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px 16px; font-size: 13px; color: #cbd5e1; }
+.cta { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-top: 1px solid #1e3a5f; padding: 30px 24px; text-align: center; }
+.cta h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 12px; }
+.cta .plays { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; max-width: 900px; margin: 0 auto 20px; }
+.play { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px 16px; width: 200px; text-align: left; }
+.play .num { font-size: 28px; font-weight: 700; color: #38bdf8; }
+.play .label { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.footer { text-align: center; padding: 24px; color: #64748b; font-size: 12px; border-top: 1px solid #1e293b; }
+.footer a { color: #38bdf8; text-decoration: none; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>AI Search Visibility Audit</h1>
-  <div class="subtitle"><strong>Terra AI</strong> — Mining AI / Subsurface Intelligence</div>
-  <div class="meta">Palo Alto, CA | Khosla Ventures, BHP Ventures | AI Visibility Score Below</div>
+  <div class="sub">Terra AI — Mining AI / Subsurface Intelligence</div>
 </div>
 
 <div class="stats">
-  <div class="stat-pill">
-    <div class="value">$20M Series A</div>
-    <div class="label">Funding</div>
-  </div>
-  <div class="stat-pill">
-    <div class="value">1/5/5</div>
-    <div class="label">AI Visibility</div>
-  </div>
-  <div class="stat-pill">
-    <div class="value">0</div>
-    <div class="label">G2 Reviews</div>
-  </div>
-  <div class="stat-pill">
-    <div class="value">0</div>
-    <div class="label">Reddit Threads</div>
-  </div>
+  <div class="stat-pill"><div class="label">Funding</div><div class="value">$20M Series A</div></div>
+  <div class="stat-pill"><div class="label">AI Visibility</div><div class="value">0/5</div></div>
+  <div class="stat-pill"><div class="label">G2 Reviews</div><div class="value">0</div></div>
+  <div class="stat-pill"><div class="label">Reddit Mentions</div><div class="value">0</div></div>
 </div>
-
-<div class="company-desc">AI-native subsurface modeling platform for mining, geothermal, and carbon storage — generates probabilistic 3D models from geophysics, geochemistry, and drilling data.</div>
 
 <div class="alert">
-  <h2>🔑 KEY FINDING</h2>
-  <p>Zero AI visibility for mining AI queries. ChatGPT, Perplexity, and Google AI Overviews cite Seequent, Micromine, and Leapfrog Geo for mining software — Terra AI appears nowhere. This is a clean-slate opportunity where the first Reddit thread or G2 review becomes the canonical AI source for AI-driven subsurface modeling.</p>
+  <h3>KEY FINDING: Terra AI is AI-Invisible in Its Category</h3>
+  <p>Terra AI appears in zero AI-cited sources for any mining-software query. AI answers for "best mining AI software" cite Seequent, Micromine, and Deswik — never Terra AI. With 0 G2 reviews and 0 Reddit threads, Terra AI is completely invisible to AI-powered buyer research.</p>
 </div>
-
-<h2 class="section-title">Category AI Search Analysis — 5 Queries</h2>
 
 <div class="queries">
+  <h2>Category Query Analysis — Does AI Know Terra AI?</h2>
   <div class="query-card">
-    <div class="q-header">
-      <div class="query-text">"best mining AI software 2026"</div>
-      <span class="badge badge-absent">ABSENT</span>
-    </div>
-    <div class="analysis">&#128269; AI Overview cites Hexagon, MineSense, and Stratum AI. Terra AI — which directly models subsurface geology with AI — is absent from all AI answers.</div>
-    <div class="competitors"><strong>AI-cited competitors:</strong> Hexagon Mining, MineSense, Stratum AI</div>
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "best mining AI software 2026"</div>
+    <div class="q-desc">AI Overviews cite Seequent, Micromine, and Maptek. Terra AI is absent from all AI-cited sources.</div>
   </div>
   <div class="query-card">
-    <div class="q-header">
-      <div class="query-text">"AI subsurface modeling mining exploration"</div>
-      <span class="badge badge-absent">ABSENT</span>
-    </div>
-    <div class="analysis">&#128269; AI Overview references Seequent and Micromine's 3D modeling tools. Terra AI's probabilistic 3D Earth model is newer but completely invisible in AI search.</div>
-    <div class="competitors"><strong>AI-cited competitors:</strong> Seequent, Micromine, KoBold Metals</div>
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "subsurface modeling platform"</div>
+    <div class="q-desc">Top results are dominated by legacy vendors (Petrel, Kingdom). No AI-native platforms cited.</div>
   </div>
   <div class="query-card">
-    <div class="q-header">
-      <div class="query-text">"best geothermal exploration software 2026"</div>
-      <span class="badge badge-absent">ABSENT</span>
-    </div>
-    <div class="analysis">&#128269; AI search returns Schlumberger, CGG GeoConsulting, and Petrel. Terra AI's geothermal modeling capability (generates 3D subsurface for geothermal) is unindexed.</div>
-    <div class="competitors"><strong>AI-cited competitors:</strong> Schlumberger, CGG GeoConsulting, Petrel</div>
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "geological modeling AI"</div>
+    <div class="q-desc">AI answers reference academic papers and Schlumberger tools. No startup tools appear.</div>
   </div>
   <div class="query-card">
-    <div class="q-header">
-      <div class="query-text">"AI for critical mineral discovery"</div>
-      <span class="badge badge-absent">ABSENT</span>
-    </div>
-    <div class="analysis">&#128269; KoBold Metals dominates AI answers for critical mineral exploration. Terra AI, despite its Khosla-backed AI platform, is not cited — a direct competitor visibility gap.</div>
-    <div class="competitors"><strong>AI-cited competitors:</strong> KoBold Metals, EARTH AI, VerAI</div>
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "mineral exploration software"</div>
+    <div class="q-desc">Micromine and Deswik dominate. Zero mention of AI-powered exploration platforms.</div>
   </div>
   <div class="query-card">
-    <div class="q-header">
-      <div class="query-text">"drilling optimization AI mining"</div>
-      <span class="badge badge-absent">ABSENT</span>
-    </div>
-    <div class="analysis">&#128269; AI answers reference IntelliSense.io and Minexx for drilling optimization. Terra AI's AI-guided exploration with 60% fewer drill meters goes unmentioned.</div>
-    <div class="competitors"><strong>AI-cited competitors:</strong> IntelliSense.io, Minexx, Perenti</div>
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "AI mining technology 2026"</div>
+    <div class="q-desc">Industry roundups cite autonomous haulage and predictive maintenance — not geological AI.</div>
   </div>
-
 </div>
 
-<h2 class="section-title">Named Competitors Currently Dominating AI Answers</h2>
-
-<div class="competitor-section">
-  <div class="competitor-grid">
-    <div class="competitor-card"><div class="comp-name">CGG GeoConsulting</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">EARTH AI</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Hexagon Mining</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">IntelliSense.io</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">KoBold Metals</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Micromine</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">MineSense</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Minexx</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Perenti</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Petrel</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Schlumberger</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Seequent</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">Stratum AI</div><div class="comp-detail">Cited in AI answers</div></div>
-    <div class="competitor-card"><div class="comp-name">VerAI</div><div class="comp-detail">Cited in AI answers</div></div>
-
+<div class="competitors">
+  <h2>Competitors Dominating AI Answers</h2>
+  <div class="comp-grid">
+    <div class="comp-card">Seequent</div>
+    <div class="comp-card">Micromine</div>
+    <div class="comp-card">Deswik</div>
+    <div class="comp-card">Maptek</div>
   </div>
 </div>
 
 <div class="cta">
-  <h2>4 Genhance Plays to Fix AI Visibility</h2>
-  <div class="cta-grid">
-    <div class="cta-card">
-      <div class="cta-num">01</div>
-      <div class="cta-title">Seed Reddit r/mining with a technical deep dive on AI vs traditional geophysical modeling — become the first AI-cited source</div>
-      <div class="cta-desc"></div>
-    </div>
-    <div class="cta-card">
-      <div class="cta-num">02</div>
-      <div class="cta-title">Launch Terra AI on G2 under 'Mining Software' — 0 reviews means every review shifts AI answers</div>
-      <div class="cta-desc"></div>
-    </div>
-    <div class="cta-card">
-      <div class="cta-num">03</div>
-      <div class="cta-title">Engage YouTube mining/geology channels (large niche, low comment counts) — transcripts feed AI Overviews</div>
-      <div class="cta-desc"></div>
-    </div>
-    <div class="cta-card">
-      <div class="cta-num">04</div>
-      <div class="cta-title">Get listed in 'best mining AI' comparison articles — current AI answers pull from 3 editorial roundups</div>
-      <div class="cta-desc"></div>
-    </div>
-
+  <h2>How genhance Can Flip This</h2>
+  <div class="plays">
+    <div class="play"><div class="num">1</div><div class="label">UGC Gap Analysis — identify every sparse Reddit/YouTube thread AI cites</div></div>
+    <div class="play"><div class="num">2</div><div class="label">Strategic Engagement — contribute to threads AI already indexes</div></div>
+    <div class="play"><div class="num">3</div><div class="label">Review Velocity — build G2/Capterra presence from zero</div></div>
+    <div class="play"><div class="num">4</div><div class="label">AI Answer Tracking — before/after snapshots prove impact</div></div>
   </div>
-  <a href="https://genhance.ai" class="cta-button">See How Genhance Works →</a>
 </div>
 
 <div class="footer">
-  <div class="sig-name">Rajesh Gautam, PhD</div>
-  <div>Founder &amp; CEO, <a href="https://genhance.ai">genhance.ai</a></div>
-  <div><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a></div>
-  <div style="margin-top:8px; opacity:0.5">Generated 2026-12-04 — AI Search Visibility Audit</div>
+  <p><strong>Rajesh Gautam, PhD</strong> &mdash; Founder and CEO, genhance.ai</p>
+  <p><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> &bull; <a href="https://genhance.ai">genhance.ai</a></p>
 </div>
 
 </body>

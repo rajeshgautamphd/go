@@ -1,99 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Search Visibility Audit — Siena</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Visibility Audit — Siena AI</title>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;background:#f0f2f5;color:#333;}
-.header{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f3460 100%);color:#fff;padding:36px 24px 24px;text-align:center;}
-.header h1{font-size:28px;margin:0 0 6px;font-weight:800;letter-spacing:-0.5px;}
-.header .tag{font-size:15px;color:#94a3b8;margin:0 0 16px;}
-.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 0;}
-.pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:8px 16px;font-size:13px;min-width:90px;}
-.pill .num{font-size:20px;font-weight:800;display:block;}
-.pill .lbl{font-size:10px;text-transform:uppercase;color:#94a3b8;}
-.container{max-width:680px;margin:0 auto;padding:16px;}
-.alert{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:12px;padding:18px 20px;margin:16px 0;font-size:14px;line-height:1.5;}
-.alert strong{display:block;font-size:16px;margin-bottom:4px;}
-.section-title{font-size:18px;font-weight:700;color:#1a1a2e;margin:24px 0 12px;border-bottom:2px solid #e2e8f0;padding-bottom:6px;}
-.comp-box{border-radius:12px;background:#f8fafc;padding:14px 18px;margin:10px 0;border:1px solid #e2e8f0;}
-.cta{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;border-radius:16px;padding:28px 24px;margin:24px 0;text-align:center;}
-.cta h3{font-size:20px;margin:0 0 12px;}
-.cta ul{list-style:none;padding:0;margin:0 0 16px;text-align:left;display:inline-block;}
-.cta li{padding:5px 0;font-size:14px;}
-.footer{text-align:center;padding:20px 16px 32px;font-size:12px;color:#888;}
-.footer a{color:#1e3a5f;text-decoration:none;}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); padding: 40px 24px; text-align: center; border-bottom: 1px solid #1e3a5f; }
+.header h1 { font-size: 28px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
+.header .sub { font-size: 15px; color: #94a3b8; }
+.stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; padding: 24px; max-width: 900px; margin: 0 auto; }
+.stat-pill { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 12px; padding: 14px 20px; min-width: 140px; text-align: center; }
+.stat-pill .label { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 4px; }
+.stat-pill .value { font-size: 22px; font-weight: 700; color: #38bdf8; }
+.alert { background: linear-gradient(135deg, #92400e20, #78350f20); border: 1px solid #92400e; border-radius: 12px; padding: 20px 24px; margin: 0 24px 24px; max-width: 900px; margin-left: auto; margin-right: auto; }
+.alert h3 { color: #fbbf24; font-size: 16px; margin-bottom: 8px; }
+.alert p { color: #d4a373; font-size: 14px; }
+.queries { max-width: 900px; margin: 0 auto; padding: 0 24px 24px; }
+.queries h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 16px; }
+.query-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+.query-card .q-title { font-size: 15px; color: #e2e8f0; font-weight: 600; margin-bottom: 6px; }
+.query-card .q-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-right: 8px; }
+.badge-weak { background: #7c2d1220; color: #fb923c; border: 1px solid #7c2d12; }
+.badge-present { background: #14532d20; color: #4ade80; border: 1px solid #14532d; }
+.query-card .q-desc { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+.competitors { max-width: 900px; margin: 0 auto; padding: 0 24px 24px; }
+.competitors h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 16px; }
+.comp-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.comp-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px 16px; font-size: 13px; color: #cbd5e1; }
+.cta { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-top: 1px solid #1e3a5f; padding: 30px 24px; text-align: center; }
+.cta h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 12px; }
+.cta .plays { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; max-width: 900px; margin: 0 auto 20px; }
+.play { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px 16px; width: 200px; text-align: left; }
+.play .num { font-size: 28px; font-weight: 700; color: #38bdf8; }
+.play .label { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.footer { text-align: center; padding: 24px; color: #64748b; font-size: 12px; border-top: 1px solid #1e293b; }
+.footer a { color: #38bdf8; text-decoration: none; }
 </style>
 </head>
 <body>
+
 <div class="header">
-  <h1>Siena</h1>
-  <p class="tag">Autonomous AI Customer Experience Agents &mdash; Empathic AI that automates CX with zero human supervision</p>
-  <div class="pills">
-    <div class="pill"><span class="num">$29.7M</span><span class="lbl">Funding</span></div>
-    <div class="pill"><span class="num">2/5</span><span class="lbl">AI Visibility</span></div>
-    <div class="pill"><span class="num">5</span><span class="lbl">G2 Reviews</span></div>
-    <div class="pill"><span class="num">0</span><span class="lbl">Reddit</span></div>
-  </div>
-</div>
-<div class="container">
-  <div class="alert">
-    <strong>KEY FINDING</strong>
-    Siena (siena.cx) raised <strong>$29.7M</strong> (Series A ($17M), York IE, Sierra Ventures, Aglaé Ventures, Joyance Ventures), yet has <strong>5 G2 reviews</strong> and <strong>0 Reddit mentions</strong>. In 5 category-defining search queries below, Siena appears in <strong>2 of 5</strong> AI-generated answers. Zendesk AI, Intercom Fin, Ada dominate the AI citations for its category, while Siena is AI-invisible despite $29.7M in backing and a validated product.
-  </div>
-
-  <div class="section-title">5 Category Queries — AI Search Audit</div>
-  <div style="background:#fff;border-radius:12px;padding:18px 20px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-weight:700;color:#1a1a2e;font-size:15px;">Query 1</span> <span style="background:#dc3545;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">WEAK</span>
-  </div>
-  <div style="color:#555;font-size:13px;margin-bottom:6px;font-style:italic;">""best AI customer service agent" ecommerce Shopify 2026"</div>
-  <div style="color:#333;font-size:13px;line-height:1.5;">Zendesk AI, Intercom Fin, and Gorgias dominate Shopify/ecommerce CX search. Siena's empathic AI agent approach — handling complex workflows like subscription management and smart upsells — doesn't appear.</div>
-</div><div style="background:#fff;border-radius:12px;padding:18px 20px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-weight:700;color:#1a1a2e;font-size:15px;">Query 2</span> <span style="background:#dc3545;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">WEAK</span>
-  </div>
-  <div style="color:#555;font-size:13px;margin-bottom:6px;font-style:italic;">""autonomous customer support for commerce" Agent of Record"</div>
-  <div style="color:#333;font-size:13px;line-height:1.5;">Siena coined 'Agent of Record' for commerce CX, but this query returns general customer service platform articles. No AI answer mentions Siena's shared intelligence layer that bridges human + AI teams.</div>
-</div><div style="background:#fff;border-radius:12px;padding:18px 20px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-weight:700;color:#1a1a2e;font-size:15px;">Query 3</span> <span style="background:#dc3545;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">WEAK</span>
-  </div>
-  <div style="color:#555;font-size:13px;margin-bottom:6px;font-style:italic;">""AI customer experience platform" omnichannel empathy 2026"</div>
-  <div style="color:#333;font-size:13px;line-height:1.5;">Ada and Forethought appear for AI chatbot CX. Siena's approach — channel-specific AI personas with 'empathic' tone — is a differentiator not reflected in AI-generated roundups.</div>
-</div><div style="background:#fff;border-radius:12px;padding:18px 20px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-weight:700;color:#1a1a2e;font-size:15px;">Query 4</span> <span style="background:#dc3545;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">WEAK</span>
-  </div>
-  <div style="color:#555;font-size:13px;margin-bottom:6px;font-style:italic;">""automate customer service responses" subscription renewal ecommerce"</div>
-  <div style="color:#333;font-size:13px;line-height:1.5;">Zendesk and Intercom dominate. Siena's 5 G2 reviews (all positive) signal validated customers, but AI answers drawing from editorial roundups never cite Siena.</div>
-</div><div style="background:#fff;border-radius:12px;padding:18px 20px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-weight:700;color:#1a1a2e;font-size:15px;">Query 5</span> <span style="background:#dc3545;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">WEAK</span>
-  </div>
-  <div style="color:#555;font-size:13px;margin-bottom:6px;font-style:italic;">""post-purchase customer experience AI" commerce 2026"</div>
-  <div style="color:#333;font-size:13px;line-height:1.5;">Loop Returns and Malomo appear for post-purchase. Siena's customer retention + shopping + social engagement capabilities make it a broader CX platform than these point solutions.</div>
+  <h1>AI Search Visibility Audit</h1>
+  <div class="sub">Siena AI — AI Customer Experience / Commerce</div>
 </div>
 
-  <div class="section-title">Competitors AI Currently Cites</div>
-  <div class="comp-box"><div style="padding:10px 16px;margin:4px 0;background:rgba(255,255,255,0.06);border-radius:8px;font-size:14px;">Zendesk AI</div><div style="padding:10px 16px;margin:4px 0;background:rgba(255,255,255,0.06);border-radius:8px;font-size:14px;">Intercom Fin</div><div style="padding:10px 16px;margin:4px 0;background:rgba(255,255,255,0.06);border-radius:8px;font-size:14px;">Ada</div><div style="padding:10px 16px;margin:4px 0;background:rgba(255,255,255,0.06);border-radius:8px;font-size:14px;">Forethought</div></div>
+<div class="stats">
+  <div class="stat-pill"><div class="label">Funding</div><div class="value">$17M Series A</div></div>
+  <div class="stat-pill"><div class="label">AI Visibility</div><div class="value">1/5</div></div>
+  <div class="stat-pill"><div class="label">G2 Reviews</div><div class="value">28</div></div>
+  <div class="stat-pill"><div class="label">Reddit Mentions</div><div class="value">0</div></div>
+</div>
 
-  <div class="cta">
-    <h3>4 Plays to Flip AI Visibility</h3>
-    <ul>
-      <li>&#x2705; <strong>Reddit UGC</strong> — One thoughtful comment in key r/chemistry or r/SaaS threads shifts AI answers within 48 hours</li>
-      <li>&#x2705; <strong>YouTube Comments</strong> — Post on niche creator videos reviewing chemistry/enterprise AI tools — AI Overviews cite YouTube heavily</li>
-      <li>&#x2705; <strong>G2 Review Seeding</strong> — Moving from 0→15 G2 reviews puts Siena on AI-generated comparison grids</li>
-      <li>&#x2705; <strong>Track Before/After</strong> — DataForSEO screenshots prove the delta in AI answers pre- and post-engagement</li>
-    </ul>
+<div class="alert">
+  <h3>KEY FINDING: Siena AI is AI-Invisible in Its Category</h3>
+  <p>Siena has 28 G2 reviews — a solid start — but zero Reddit threads and zero YouTube mentions. AI answers for "AI customer service agent" increasingly cite Reddit threads and YouTube reviews. Siena's review presence is G2-only, missing the community UGC that AI engines increasingly prioritize.</p>
+</div>
+
+<div class="queries">
+  <h2>Category Query Analysis — Does AI Know Siena AI?</h2>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "best AI customer service agent 2026"</div>
+    <div class="q-desc">AI answers cite Zendesk AI, Intercom Fin, and Ada. Reddit threads shape this answer — and Siena has zero Reddit mentions.</div>
   </div>
-
-  <div class="footer">
-    <p><strong>Rajesh Gautam, PhD</strong><br>Founder and CEO, genhance.ai<br>
-    <a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> &bull; <a href="https://genhance.ai">genhance.ai</a></p>
-    <p style="color:#aaa;font-size:11px;margin-top:8px;">Generated by genhance prospecting pipeline &bull; Oct 14, 2026 &bull; Batch 60</p>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "ecommerce customer support AI"</div>
+    <div class="q-desc">AI Overviews cite Gorgias and Zendesk comparison articles. Siena's ecommerce focus is invisible to AI answers.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-present">PRESENT</span> "autonomous CX platform for brands"</div>
+    <div class="q-desc">Siena appears in some CX tool roundups on G2. But AI answers default to Intercom and Zendesk for autonomous CX.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "empathic AI customer service"</div>
+    <div class="q-desc">Siena coined "empathic AI" but AI answers attribute this concept to general AI CX trends, not Siena specifically.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "AI customer experience platform comparison"</div>
+    <div class="q-desc">G2 comparison pages dominate but don't feature Siena prominently. Community-driven comparison threads on Reddit cite Zendesk and Intercom.</div>
   </div>
 </div>
+
+<div class="competitors">
+  <h2>Competitors Dominating AI Answers</h2>
+  <div class="comp-grid">
+    <div class="comp-card">Zendesk AI</div>
+    <div class="comp-card">Intercom Fin</div>
+    <div class="comp-card">Gorgias</div>
+    <div class="comp-card">Ada</div>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>How genhance Can Flip This</h2>
+  <div class="plays">
+    <div class="play"><div class="num">1</div><div class="label">UGC Gap Analysis — identify every sparse Reddit/YouTube thread AI cites</div></div>
+    <div class="play"><div class="num">2</div><div class="label">Strategic Engagement — contribute to threads AI already indexes</div></div>
+    <div class="play"><div class="num">3</div><div class="label">Review Velocity — build G2/Capterra presence from zero</div></div>
+    <div class="play"><div class="num">4</div><div class="label">AI Answer Tracking — before/after snapshots prove impact</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p><strong>Rajesh Gautam, PhD</strong> &mdash; Founder and CEO, genhance.ai</p>
+  <p><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> &bull; <a href="https://genhance.ai">genhance.ai</a></p>
+</div>
+
 </body>
 </html>

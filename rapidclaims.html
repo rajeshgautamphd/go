@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Visibility Audit — RapidClaims</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); padding: 40px 24px; text-align: center; border-bottom: 1px solid #1e3a5f; }
+.header h1 { font-size: 28px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
+.header .sub { font-size: 15px; color: #94a3b8; }
+.stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; padding: 24px; max-width: 900px; margin: 0 auto; }
+.stat-pill { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 12px; padding: 14px 20px; min-width: 140px; text-align: center; }
+.stat-pill .label { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 4px; }
+.stat-pill .value { font-size: 22px; font-weight: 700; color: #38bdf8; }
+.alert { background: linear-gradient(135deg, #92400e20, #78350f20); border: 1px solid #92400e; border-radius: 12px; padding: 20px 24px; margin: 0 24px 24px; max-width: 900px; margin-left: auto; margin-right: auto; }
+.alert h3 { color: #fbbf24; font-size: 16px; margin-bottom: 8px; }
+.alert p { color: #d4a373; font-size: 14px; }
+.queries { max-width: 900px; margin: 0 auto; padding: 0 24px 24px; }
+.queries h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 16px; }
+.query-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+.query-card .q-title { font-size: 15px; color: #e2e8f0; font-weight: 600; margin-bottom: 6px; }
+.query-card .q-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-right: 8px; }
+.badge-weak { background: #7c2d1220; color: #fb923c; border: 1px solid #7c2d12; }
+.badge-present { background: #14532d20; color: #4ade80; border: 1px solid #14532d; }
+.query-card .q-desc { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+.competitors { max-width: 900px; margin: 0 auto; padding: 0 24px 24px; }
+.competitors h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 16px; }
+.comp-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.comp-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px 16px; font-size: 13px; color: #cbd5e1; }
+.cta { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-top: 1px solid #1e3a5f; padding: 30px 24px; text-align: center; }
+.cta h2 { font-size: 20px; color: #f1f5f9; margin-bottom: 12px; }
+.cta .plays { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; max-width: 900px; margin: 0 auto 20px; }
+.play { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px 16px; width: 200px; text-align: left; }
+.play .num { font-size: 28px; font-weight: 700; color: #38bdf8; }
+.play .label { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.footer { text-align: center; padding: 24px; color: #64748b; font-size: 12px; border-top: 1px solid #1e293b; }
+.footer a { color: #38bdf8; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>AI Search Visibility Audit</h1>
+  <div class="sub">RapidClaims — Healthcare Revenue Cycle AI</div>
+</div>
+
+<div class="stats">
+  <div class="stat-pill"><div class="label">Funding</div><div class="value">$11M Series A</div></div>
+  <div class="stat-pill"><div class="label">AI Visibility</div><div class="value">0/5</div></div>
+  <div class="stat-pill"><div class="label">G2 Reviews</div><div class="value">0</div></div>
+  <div class="stat-pill"><div class="label">Reddit Mentions</div><div class="value">0</div></div>
+</div>
+
+<div class="alert">
+  <h3>KEY FINDING: RapidClaims is AI-Invisible in Its Category</h3>
+  <p>RapidClaims has zero G2 reviews, zero Reddit threads, and zero AI-cited mentions. AI answers for "AI medical coding" cite CodaMetrix and Fathom Health — both with established review profiles. RapidClaims processes millions of charts but has no UGC footprint for AI to index.</p>
+</div>
+
+<div class="queries">
+  <h2>Category Query Analysis — Does AI Know RapidClaims?</h2>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "AI medical coding software"</div>
+    <div class="q-desc">AI Overviews cite CodaMetrix and Fathom Health. RapidClaims absent from all AI-cited sources.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "claims denial management platform"</div>
+    <div class="q-desc">AI answers reference Olive AI and AGS Health. RapidClaims' 70% denial reduction claim has no UGC to back it.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "revenue cycle automation healthcare"</div>
+    <div class="q-desc">Consulting and RCM vendor pages dominate. No AI-native RCM startups appear in AI-cited content.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "autonomous medical coding AI"</div>
+    <div class="q-desc">Academic papers and CodaMetrix blog posts are the top AI-cited sources. RapidClaims not indexed.</div>
+  </div>
+  <div class="query-card">
+    <div class="q-title"><span class="q-badge badge-weak">WEAK</span> "healthcare claims AI 2026"</div>
+    <div class="q-desc">Industry trend articles reference Olive AI and Waystar. RapidClaims absent from the AI healthcare narrative.</div>
+  </div>
+</div>
+
+<div class="competitors">
+  <h2>Competitors Dominating AI Answers</h2>
+  <div class="comp-grid">
+    <div class="comp-card">CodaMetrix</div>
+    <div class="comp-card">Fathom Health</div>
+    <div class="comp-card">Olive AI</div>
+    <div class="comp-card">AGS Health</div>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>How genhance Can Flip This</h2>
+  <div class="plays">
+    <div class="play"><div class="num">1</div><div class="label">UGC Gap Analysis — identify every sparse Reddit/YouTube thread AI cites</div></div>
+    <div class="play"><div class="num">2</div><div class="label">Strategic Engagement — contribute to threads AI already indexes</div></div>
+    <div class="play"><div class="num">3</div><div class="label">Review Velocity — build G2/Capterra presence from zero</div></div>
+    <div class="play"><div class="num">4</div><div class="label">AI Answer Tracking — before/after snapshots prove impact</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p><strong>Rajesh Gautam, PhD</strong> &mdash; Founder and CEO, genhance.ai</p>
+  <p><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> &bull; <a href="https://genhance.ai">genhance.ai</a></p>
+</div>
+
+</body>
+</html>
