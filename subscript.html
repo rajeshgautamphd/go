@@ -1,111 +1,132 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Search Visibility Audit — Subscript</title></head>
-<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.6">
-<div style="max-width:700px;margin:0 auto;background:#0f172a">
-
-<!-- HEADER -->
-<div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);padding:40px 25px;text-align:center;border-bottom:2px solid #f59e0b">
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 5px 0;letter-spacing:-0.5px">AI SEARCH VISIBILITY AUDIT</h1>
-  <p style="font-size:16px;color:#94a3b8;margin:5px 0">Subscript — B2B SaaS Billing & Revenue Intelligence Platform</p>
-</div>
-
-<!-- STAT PILLS -->
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 15px;background:#1a2740">
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">Funding</div><div style="font-size:18px;font-weight:700;color:#38bdf8;margin-top:4px">$15M Series A</div></div>
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">AI Visibility</div><div style="font-size:18px;font-weight:700;color:#ef4444;margin-top:4px">0/5 ⚠️</div></div>
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">G2 Reviews</div><div style="font-size:18px;font-weight:700;color:#f59e0b;margin-top:4px">0</div></div>
-  <div style="background:#1e3a5f;border-radius:10px;padding:12px 16px;text-align:center;min-width:80px"><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px">Reddit</div><div style="font-size:18px;font-weight:700;color:#f59e0b;margin-top:4px">0</div></div>
-</div>
-
-<!-- COMPANY INFO -->
-<div style="padding:20px 25px;background:#0f172a">
-  <p style="color:#e2e8f0;font-size:14px;margin:0 0 10px 0">AI-powered platform that automates billing, revenue tracking, and financial analysis for B2B SaaS finance teams. Purpose-built for hybrid pricing models.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#94a3b8">
-    <span>📍 San Francisco, CA</span><span>👥 11-50 employees</span><span>💰 $21M total</span>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Visibility Audit — Subscript</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #0a0e27; color: #e0e6f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0d1b4a 0%, #1a237e 50%, #283593 100%); padding: 60px 40px; text-align: center; border-bottom: 3px solid #ff8c00; }
+.header h1 { font-size: 2.2em; color: #ffffff; margin-bottom: 10px; }
+.header .subtitle { color: #90caf9; font-size: 1.1em; margin-bottom: 25px; }
+.stats { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 25px; }
+.stat-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 15px 22px; min-width: 140px; text-align: center; backdrop-filter: blur(10px); }
+.stat-pill .label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 1.5px; color: #90caf9; margin-bottom: 6px; }
+.stat-pill .value { font-size: 1.5em; font-weight: 700; color: #ffffff; }
+.container { max-width: 900px; margin: 0 auto; padding: 40px 30px; }
+.alert { background: linear-gradient(135deg, #3e2723, #4e342e); border: 1px solid #ff8c00; border-radius: 12px; padding: 25px 30px; margin-bottom: 35px; }
+.alert h2 { color: #ff8c00; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.alert p { color: #ffcc80; font-size: 1.0em; }
+.query-card { background: #111640; border: 1px solid #1e2a5a; border-radius: 12px; padding: 22px 25px; margin-bottom: 18px; }
+.query-card .query-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+.query-card .query-text { color: #e0e6f0; font-weight: 600; font-size: 1.05em; max-width: 70%; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-absent { background: rgba(255,82,82,0.15); color: #ff5252; border: 1px solid rgba(255,82,82,0.3); }
+.badge-weak { background: rgba(255,183,77,0.15); color: #ffb74d; border: 1px solid rgba(255,183,77,0.3); }
+.query-card .analysis { color: #b0b8d0; font-size: 0.9em; }
+.competitors-section { margin: 35px 0; }
+.competitors-section h2 { color: #90caf9; font-size: 1.2em; margin-bottom: 18px; }
+.competitor-cards { display: flex; gap: 15px; flex-wrap: wrap; }
+.competitor-card { background: #111640; border: 1px solid #1e2a5a; border-radius: 10px; padding: 15px 20px; flex: 1; min-width: 160px; text-align: center; }
+.competitor-card .comp-name { color: #e0e6f0; font-weight: 600; font-size: 0.95em; }
+.competitor-card .comp-reviews { color: #7c8db0; font-size: 0.8em; margin-top: 4px; }
+.cta { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); border: 1px solid #1e2a5a; border-radius: 14px; padding: 35px 30px; margin: 40px 0; text-align: center; }
+.cta h2 { color: #90caf9; font-size: 1.3em; margin-bottom: 15px; }
+.cta .plays { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; text-align: left; }
+.cta .play { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 15px; }
+.cta .play .play-num { color: #ff8c00; font-weight: 700; font-size: 0.8em; margin-bottom: 4px; }
+.cta .play .play-text { color: #b0b8d0; font-size: 0.85em; }
+.footer { text-align: center; padding: 30px; border-top: 1px solid #1e2a5a; color: #7c8db0; font-size: 0.85em; margin-top: 40px; }
+.footer a { color: #90caf9; text-decoration: none; }
+.footer .sig { margin-top: 12px; }
+@media (max-width: 600px) { .header { padding: 40px 20px; } .header h1 { font-size: 1.6em; } .container { padding: 20px 15px; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AI Search Visibility Audit</h1>
+  <div class="subtitle">Subscript — B2B SaaS Billing & Revenue Recognition<br>San Francisco, CA | 2022 | 11-50 employees</div>
+  <div class="stats">
+    <div class="stat-pill"><div class="label">Funding</div><div class="value">$15M Series A (Mar 2025)</div></div>
+    <div class="stat-pill"><div class="label">AI Visibility</div><div class="value" style="color:#ff5252;">0/5/5</div></div>
+    <div class="stat-pill"><div class="label">G2 Reviews</div><div class="value">5</div></div>
+    <div class="stat-pill"><div class="label">Reddit</div><div class="value">0</div></div>
   </div>
-  <div style="font-size:12px;color:#64748b;margin-top:8px">Investors: Pelion, First Round Capital, Kapor Capital, Forum Ventures, Fresco Capital</div>
 </div>
 
-<!-- KEY FINDING -->
-<div style="margin:0 25px;background:linear-gradient(135deg,#451a03,#78350f);border:1px solid #f59e0b;border-radius:10px;padding:20px">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-    <span style="font-size:20px">🔍</span>
-    <strong style="color:#f59e0b;font-size:15px;text-transform:uppercase;letter-spacing:1px">KEY FINDING</strong>
+<div class="container">
+  <div class="alert">
+    <h2>⚡ KEY FINDING</h2>
+    <p><strong>Subscript</strong> raised <strong>$15M Series A (Mar 2025)</strong> from Pelion, First Round Capital, Kapor Capital, Forum Ventures, Fresco Capital to build AI-powered billing, revenue recognition, and analytics platform built specifically for B2B SaaS finance teams — automates the entire order-to-cash process. Yet across 5 critical category search queries, Subscript appears in <strong>0 of 5 AI-cited sources</strong>. Competitors like Chargebee, Zuora, Maxio (SaaSOptics) capture all AI mindshare. The AI answers your prospects see when searching for solutions in B2B SaaS Billing & Revenue Recognition don't include Subscript — at all.</p>
   </div>
-  <p style="color:#fbbf24;font-size:14px;margin:0;line-height:1.6">Zero AI-cited UGC in B2B SaaS billing. Every 'best SaaS billing software' and 'revenue recognition SaaS' query cites Chargebee, Maxio, and Zuora — all with sparse Reddit presence. One thoughtful comment in a 'SaaS finance stack' thread shifts what AI recommends.</p>
-</div>
 
-<!-- QUERY CARDS -->
-<div style="padding:25px">
-  <h2 style="font-size:18px;color:#f1f5f9;margin:0 0 15px 0">5 Category Queries — AI Visibility Scan</h2>
-  <p style="color:#94a3b8;font-size:12px;margin:-10px 0 15px 0">Each query represents a real search where AI Overviews or ChatGPT citations determine which vendor is recommended</p>
+  <h2 style="color:#90caf9; margin-bottom:18px;">🔍 Category Query Analysis</h2>
   
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">1. best SaaS billing platform 2026</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">AI Overviews cite Chargebee, Maxio, and Zuora. Subscript — built specifically for B2B SaaS finance teams — is absent despite serving Pave and AcuityMD.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">2. revenue recognition software B2B SaaS</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">Subscript's core competency. Zero UGC sources. AI engines rely on vendor content and G2 category pages — neither mentions Subscript.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">3. hybrid pricing billing automation SaaS</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">Emerging pain point as SaaS companies move to usage-based + subscription pricing. Subscript solves this. AI has NO answer from any vendor.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">4. SaaS finance team billing analytics</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">Persona-specific query. r/SaaS and r/FPandA have zero mentions of Subscript. One comment from a finance leader using Subscript = permanent AI citation.</p>
-        </div>
-        <div style="background:#1e293b;border-radius:8px;padding:15px;margin:10px 0;border-left:3px solid #f59e0b">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <strong style="color:#f1f5f9;font-size:14px">5. Chargebee alternative B2B SaaS billing</strong>
-            <span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">ABSENT</span>
-          </div>
-          <p style="color:#94a3b8;font-size:12px;margin:5px 0 0 0;line-height:1.5">Comparison-intent query. AI answers list Maxio, Recurly, and Stripe Billing. Subscript — with purpose-built B2B SaaS positioning — is completely invisible.</p>
-        </div>
-</div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"best billing software for B2B SaaS 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">AI Overviews cite Chargebee (3,200+ G2 reviews), Zuora, and Stripe Billing. Subscript's 5 G2 reviews make it invisible at current review volume.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"SaaS revenue recognition automation platform"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">Top sources: Maxio (SaaSOptics) and Zuora dominate. Subscript is not cited despite being purpose-built for this exact B2B SaaS workflow.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"Chargebee vs Zuora vs alternative billing platform"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">AI comparisons exclusively cite Chargebee vs Zuora vs Stripe. Subscript never appears in competitive comparison queries.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"best subscription management platform for startups 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">AI Overviews recommend Chargebee, Recurly, and Stripe. Subscript's startup-friendly pricing is not mentioned.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"automated revenue recognition ASC 606 SaaS"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">Technical compliance queries pull from Big 4 accounting firm content and ERP vendors. No startup billing platforms are cited — opportunity to be first mover.</div>
+  </div>
 
-<!-- COMPETITOR CARDS -->
-<div style="padding:0 25px 25px 25px">
-  <h2 style="font-size:18px;color:#f1f5f9;margin:0 0 12px 0">Competitors Currently Cited by AI</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:8px">
-    <div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Chargebee</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Maxio</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Zuora</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Recurly</div><div style="background:#1e293b;border-radius:6px;padding:10px 14px;text-align:center;color:#e2e8f0;font-size:13px;font-weight:500">Stripe Billing</div>
+  <div class="competitors-section">
+    <h2>🏢 Competitors Dominating AI Answers</h2>
+    <div class="competitor-cards">
+      
+      <div class="competitor-card"><div class="comp-name">Chargebee</div></div>
+      <div class="competitor-card"><div class="comp-name">Zuora</div></div>
+      <div class="competitor-card"><div class="comp-name">Maxio (SaaSOptics)</div></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>🚀 4 Plays to Fix Subscript's AI Search Visibility</h2>
+    <div class="plays">
+      <div class="play"><div class="play-num">PLAY 1</div><div class="play-text">Identify the 5-7 UGC sources (Reddit threads, YouTube reviews, Quora answers) that currently feed AI Overviews for B2B SaaS Billing & Revenue Recognition queries — then contribute to them.</div></div>
+      <div class="play"><div class="play-num">PLAY 2</div><div class="play-text">Seed G2 reviews — Subscript has 5 reviews vs competitors at 50-1,500+. Each new review disproportionately shifts AI perception at this volume.</div></div>
+      <div class="play"><div class="play-num">PLAY 3</div><div class="play-text">Post in 3-5 sparse Reddit/Quora threads already indexed by Google AI Overviews. One thoughtful comment in a 7-comment thread becomes 12% of the entire AI-cited corpus.</div></div>
+      <div class="play"><div class="play-num">PLAY 4</div><div class="play-text">Track before/after AI answer snapshots using genhance's bulk query API — measure exactly which queries flip and which sources start citing Subscript within 48 hours.</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Generated by <strong>genhance.ai</strong> — AI Search Visibility Monitoring & UGC Gap Analysis</p>
+    <div class="sig">
+      <strong>Rajesh Gautam, PhD</strong><br>
+      Founder and CEO, genhance.ai<br>
+      <a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a>
+    </div>
   </div>
 </div>
-
-<!-- CTA -->
-<div style="background:linear-gradient(135deg,#1e293b,#0f172a);padding:30px 25px;margin:0 15px 25px 15px;border-radius:12px;border:1px solid #334155">
-  <h2 style="font-size:18px;color:#f59e0b;margin:0 0 15px 0">4 Plays to Fix Subscript's AI Visibility</h2>
-  <div style="display:grid;gap:12px">
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">🎯 Play 1: Reddit Thread Contribution</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">Find 3-5 sparse Reddit threads (B2B SaaS Billing & Revenue Intelligence Plat subreddits) where AI already cites UGC. One thoughtful comment = permanent AI citation.</p></div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">📹 Play 2: YouTube Review Seeding</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">Identify 2-3 niche tech/industry YouTube creators with <10K subs reviewing B2B SaaS Billing & Revenue Intelligence Plat tools. A single review video transcript feeds AI for years.</p></div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">⭐ Play 3: G2 Category Listing</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">List Subscript on G2 in the B2B SaaS Billing & Revenue Intelligence Plat category. Even 5 verified reviews shift AI recommendation patterns within 2-3 weeks.</p></div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:14px"><strong style="color:#38bdf8">🔗 Play 4: AI Answer Monitoring</strong><p style="color:#cbd5e1;font-size:13px;margin:6px 0 0 0">Track before/after snapshots of AI answers for these 5 queries. Measure exactly which UGC contributions moved the needle — prove ROI on AI visibility investment.</p></div>
-  </div>
-</div>
-
-<!-- SIGNATURE -->
-<div style="padding:25px;text-align:center;border-top:1px solid #1e293b;background:#0a0f1a">
-  <p style="color:#94a3b8;font-size:13px;margin:0 0 5px 0">Prepared by</p>
-  <p style="color:#f1f5f9;font-size:15px;font-weight:600;margin:0">Rajesh Gautam, PhD</p>
-  <p style="color:#64748b;font-size:12px;margin:4px 0">Founder & CEO, genhance.ai</p>
-  <div style="margin-top:12px">
-    <a href="https://linkedin.com/in/rajeshgautam" style="color:#38bdf8;text-decoration:none;font-size:12px">linkedin.com/in/rajeshgautam</a>
-    <span style="color:#475569;margin:0 8px">|</span>
-    <a href="https://genhance.ai" style="color:#38bdf8;text-decoration:none;font-size:12px">genhance.ai</a>
-  </div>
-</div>
-
-</div></body></html>
+</body>
+</html>

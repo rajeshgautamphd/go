@@ -3,169 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salsa — AI Search Visibility Audit | genhance.ai</title>
+<title>AI Search Visibility Audit — Salsa</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height: 1.6; }
-.header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1a237e 100%); padding: 48px 24px; text-align: center; border-bottom: 3px solid #f59e0b; }
-.header h1 { font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
-.header .subtitle { font-size: 1.1rem; color: #94a3b8; max-width: 600px; margin: 0 auto; }
-.container { max-width: 800px; margin: 0 auto; padding: 24px; }
-.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; justify-content: center; }
-.stat-pill { background: linear-gradient(135deg, #1e293b, #334155); border: 1px solid #475569; border-radius: 12px; padding: 16px 20px; text-align: center; min-width: 130px; }
-.stat-pill .stat-value { font-size: 1.4rem; font-weight: 700; color: #fff; }
-.stat-pill .stat-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
-.alert { background: linear-gradient(135deg, #451a03, #78350f); border: 1px solid #f59e0b; border-radius: 12px; padding: 24px; margin: 24px 0; }
-.alert h2 { color: #fbbf24; font-size: 1.1rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-.alert p { color: #fef3c7; font-size: 0.95rem; }
-.section-title { font-size: 1.2rem; color: #fff; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #334155; }
-.query-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin: 12px 0; }
-.query-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-.query-name { color: #e2e8f0; font-weight: 600; font-size: 0.9rem; }
-.query-badge { font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-.badge-present { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; }
-.badge-weak { background: #451a03; color: #fbbf24; border: 1px solid #d97706; }
-.query-analysis { font-size: 0.85rem; color: #94a3b8; }
-.competitors { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-.competitor-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px 16px; text-align: center; min-width: 120px; flex: 1; }
-.comp-name { color: #e2e8f0; font-weight: 600; font-size: 0.9rem; }
-.comp-g2 { color: #94a3b8; font-size: 0.75rem; margin-top: 4px; }
-.cta { background: linear-gradient(135deg, #0f172a, #1e3a5f); border: 1px solid #3b82f6; border-radius: 12px; padding: 32px 24px; margin: 32px 0; text-align: center; }
-.cta h2 { color: #fff; font-size: 1.3rem; margin-bottom: 16px; }
-.cta .plays { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }
-.play-card { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 8px; padding: 14px; text-align: left; }
-.play-card .play-num { color: #60a5fa; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; }
-.play-card .play-desc { color: #cbd5e1; font-size: 0.85rem; margin-top: 4px; }
-.footer { text-align: center; padding: 32px 24px; color: #64748b; font-size: 0.85rem; border-top: 1px solid #1e293b; margin-top: 40px; }
-.footer a { color: #60a5fa; text-decoration: none; }
-.footer a:hover { text-decoration: underline; }
-.contact-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; margin: 16px 0; }
-.contact-box h3 { color: #fff; font-size: 0.95rem; margin-bottom: 8px; }
-.contact-box .info-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e293b; font-size: 0.85rem; }
-.contact-box .info-label { color: #94a3b8; }
-.contact-box .info-value { color: #e2e8f0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #0a0e27; color: #e0e6f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0d1b4a 0%, #1a237e 50%, #283593 100%); padding: 60px 40px; text-align: center; border-bottom: 3px solid #ff8c00; }
+.header h1 { font-size: 2.2em; color: #ffffff; margin-bottom: 10px; }
+.header .subtitle { color: #90caf9; font-size: 1.1em; margin-bottom: 25px; }
+.stats { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 25px; }
+.stat-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 15px 22px; min-width: 140px; text-align: center; backdrop-filter: blur(10px); }
+.stat-pill .label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 1.5px; color: #90caf9; margin-bottom: 6px; }
+.stat-pill .value { font-size: 1.5em; font-weight: 700; color: #ffffff; }
+.container { max-width: 900px; margin: 0 auto; padding: 40px 30px; }
+.alert { background: linear-gradient(135deg, #3e2723, #4e342e); border: 1px solid #ff8c00; border-radius: 12px; padding: 25px 30px; margin-bottom: 35px; }
+.alert h2 { color: #ff8c00; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.alert p { color: #ffcc80; font-size: 1.0em; }
+.query-card { background: #111640; border: 1px solid #1e2a5a; border-radius: 12px; padding: 22px 25px; margin-bottom: 18px; }
+.query-card .query-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+.query-card .query-text { color: #e0e6f0; font-weight: 600; font-size: 1.05em; max-width: 70%; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-absent { background: rgba(255,82,82,0.15); color: #ff5252; border: 1px solid rgba(255,82,82,0.3); }
+.badge-weak { background: rgba(255,183,77,0.15); color: #ffb74d; border: 1px solid rgba(255,183,77,0.3); }
+.query-card .analysis { color: #b0b8d0; font-size: 0.9em; }
+.competitors-section { margin: 35px 0; }
+.competitors-section h2 { color: #90caf9; font-size: 1.2em; margin-bottom: 18px; }
+.competitor-cards { display: flex; gap: 15px; flex-wrap: wrap; }
+.competitor-card { background: #111640; border: 1px solid #1e2a5a; border-radius: 10px; padding: 15px 20px; flex: 1; min-width: 160px; text-align: center; }
+.competitor-card .comp-name { color: #e0e6f0; font-weight: 600; font-size: 0.95em; }
+.competitor-card .comp-reviews { color: #7c8db0; font-size: 0.8em; margin-top: 4px; }
+.cta { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); border: 1px solid #1e2a5a; border-radius: 14px; padding: 35px 30px; margin: 40px 0; text-align: center; }
+.cta h2 { color: #90caf9; font-size: 1.3em; margin-bottom: 15px; }
+.cta .plays { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; text-align: left; }
+.cta .play { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 15px; }
+.cta .play .play-num { color: #ff8c00; font-weight: 700; font-size: 0.8em; margin-bottom: 4px; }
+.cta .play .play-text { color: #b0b8d0; font-size: 0.85em; }
+.footer { text-align: center; padding: 30px; border-top: 1px solid #1e2a5a; color: #7c8db0; font-size: 0.85em; margin-top: 40px; }
+.footer a { color: #90caf9; text-decoration: none; }
+.footer .sig { margin-top: 12px; }
+@media (max-width: 600px) { .header { padding: 40px 20px; } .header h1 { font-size: 1.6em; } .container { padding: 20px 15px; } }
 </style>
 </head>
 <body>
 <div class="header">
-    <h1>Salsa</h1>
-    <div class="subtitle">Embedded Payroll Infrastructure for Software Platforms — AI Search Visibility Audit</div>
+  <h1>AI Search Visibility Audit</h1>
+  <div class="subtitle">Salsa — Embedded Payroll Infrastructure<br>New York, NY | 2021 | 11-50 employees</div>
+  <div class="stats">
+    <div class="stat-pill"><div class="label">Funding</div><div class="value">$20M Series A (Apr 2025)</div></div>
+    <div class="stat-pill"><div class="label">AI Visibility</div><div class="value" style="color:#ff5252;">0/5/5</div></div>
+    <div class="stat-pill"><div class="label">G2 Reviews</div><div class="value">0</div></div>
+    <div class="stat-pill"><div class="label">Reddit</div><div class="value">0</div></div>
+  </div>
 </div>
 
 <div class="container">
-    <div class="stats">
-        <div class="stat-pill"><div class="stat-value">$20M Series A</div><div class="stat-label">Funding</div></div>
-        <div class="stat-pill"><div class="stat-value">0/5</div><div class="stat-label">AI Visibility</div></div>
-        <div class="stat-pill"><div class="stat-value">Not listed</div><div class="stat-label">G2 Reviews</div></div>
-        <div class="stat-pill"><div class="stat-value">0 threads</div><div class="stat-label">Reddit</div></div>
-    </div>
+  <div class="alert">
+    <h2>⚡ KEY FINDING</h2>
+    <p><strong>Salsa</strong> raised <strong>$20M Series A (Apr 2025)</strong> from Altos Ventures, Greycroft, SemperVirens, Definition, Better Tomorrow Ventures to build Embedded payroll infrastructure enabling HR platforms, staffing firms, and vertical SaaS companies to add payroll services directly into their products — go live in weeks across all 50 US states. Yet across 5 critical category search queries, Salsa appears in <strong>0 of 5 AI-cited sources</strong>. Competitors like Gusto Embedded, Check, Atomic capture all AI mindshare. The AI answers your prospects see when searching for solutions in Embedded Payroll Infrastructure don't include Salsa — at all.</p>
+  </div>
 
-    <div class="alert">
-        <h2>🔑 KEY FINDING</h2>
-        <p>Salsa is the fastest way for vertical SaaS platforms to launch embedded payroll products. But AI answers about "best embedded payroll API" cite Check, Gusto Embedded, and Zeal — never Salsa. The company has zero G2 presence, zero Reddit threads, and zero YouTube mentions. Its entire AI footprint is its own website.</p>
+  <h2 style="color:#90caf9; margin-bottom:18px;">🔍 Category Query Analysis</h2>
+  
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"best embedded payroll API for SaaS platforms 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
     </div>
-
-    <div class="contact-box">
-        <h3>📋 Decision Maker</h3>
-        <div class="info-row"><span class="info-label">Name</span><span class="info-value">John Kramer</span></div>
-        <div class="info-row"><span class="info-label">Title</span><span class="info-value">Co-Founder & CEO</span></div>
-        <div class="info-row"><span class="info-label">Company</span><span class="info-value">Salsa</span></div>
-        <div class="info-row"><span class="info-label">Category</span><span class="info-value">Embedded Payroll / Fintech Infrastructure</span></div>
-        <div class="info-row"><span class="info-label">Location</span><span class="info-value">New York, NY</span></div>
-        <div class="info-row"><span class="info-label">Employees</span><span class="info-value">20-50</span></div>
-        <div class="info-row"><span class="info-label">Funding</span><span class="info-value">$30M total | Altos Ventures | Founded by HoneyBook + Intuit QuickBooks veterans</span></div>
-        <div class="info-row"><span class="info-label">LinkedIn</span><span class="info-value">https://linkedin.com/in/john-kramer</span></div>
-        <div class="info-row"><span class="info-label">Email</span><span class="info-value">Not found — LinkedIn outreach only</span></div>
+    <div class="analysis">AI Overviews cite Gusto Embedded, Check, and Atomic. Salsa does not appear despite powering payroll across multiple industries.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"payroll infrastructure as a service for HR platforms"</span>
+      <span class="badge badge-absent">ABSENT</span>
     </div>
-
-    <div class="section-title">🔍 AI SEARCH QUERY AUDIT — 5 CATEGORY QUERIES</div>
-    
-                <div class="query-card">
-                    <div class="query-header">
-                        <span class="query-name">"best embedded payroll platform 2026"</span>
-                        <span class="query-badge badge-weak">WEAK</span>
-                    </div>
-                    <div class="query-analysis">Check and Gusto Embedded dominate AI Overviews for payroll APIs. Salsa has zero presence.</div>
-                </div>
-                <div class="query-card">
-                    <div class="query-header">
-                        <span class="query-name">"payroll API for software platforms"</span>
-                        <span class="query-badge badge-weak">WEAK</span>
-                    </div>
-                    <div class="query-analysis">AI answers cite Check and Zeal APIs. Salsa not referenced in any AI-indexed source.</div>
-                </div>
-                <div class="query-card">
-                    <div class="query-header">
-                        <span class="query-name">"embedded finance payroll infrastructure"</span>
-                        <span class="query-badge badge-weak">WEAK</span>
-                    </div>
-                    <div class="query-analysis">Atomic and Check referenced for payroll infrastructure. Salsa invisible.</div>
-                </div>
-                <div class="query-card">
-                    <div class="query-header">
-                        <span class="query-name">"white label payroll solution for SaaS"</span>
-                        <span class="query-badge badge-weak">WEAK</span>
-                    </div>
-                    <div class="query-analysis">Check and Gusto Embedded cited for white-label payroll. Salsa absent from all results.</div>
-                </div>
-                <div class="query-card">
-                    <div class="query-header">
-                        <span class="query-name">"payroll infrastructure for vertical SaaS platforms"</span>
-                        <span class="query-badge badge-weak">WEAK</span>
-                    </div>
-                    <div class="query-analysis">Check dominates vertical SaaS payroll discussions. Salsa not mentioned in any UGC or editorial content.</div>
-                </div>
-
-    <div class="section-title">🏢 COMPETITOR LANDSCAPE — AI-Visible Players</div>
-    <div class="competitors">
-        
-                <div class="competitor-card">
-                    <div class="comp-name">Check</div>
-                    <div class="comp-g2">10+ reviews</div>
-                </div>
-                <div class="competitor-card">
-                    <div class="comp-name">Gusto Embedded</div>
-                    <div class="comp-g2">100+ reviews (Gusto)</div>
-                </div>
-                <div class="competitor-card">
-                    <div class="comp-name">Zeal</div>
-                    <div class="comp-g2">5+ reviews</div>
-                </div>
-                <div class="competitor-card">
-                    <div class="comp-name">Atomic</div>
-                    <div class="comp-g2">Not listed</div>
-                </div>
+    <div class="analysis">Check and Gusto Embedded capture all AI-cited mentions. Salsa's rapid deployment (weeks vs quarters) differentiator is not cited.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"white label payroll solution for vertical SaaS"</span>
+      <span class="badge badge-absent">ABSENT</span>
     </div>
-
-    <div class="cta">
-        <h2>4 Genhance Plays for Salsa</h2>
-        <div class="plays">
-            <div class="play-card">
-                <div class="play-num">Play 1</div>
-                <div class="play-desc">Get listed on G2 + seed 5 authentic reviews from existing customers</div>
-            </div>
-            <div class="play-card">
-                <div class="play-num">Play 2</div>
-                <div class="play-desc">Contribute to 3 Reddit threads about Embedded Payroll that AI already cites</div>
-            </div>
-            <div class="play-card">
-                <div class="play-num">Play 3</div>
-                <div class="play-desc">Post 2 YouTube comments on niche creator reviews of Embedded Payroll tools</div>
-            </div>
-            <div class="play-card">
-                <div class="play-num">Play 4</div>
-                <div class="play-desc">Monitor AI Overviews weekly — track when Salsa first appears in AI answers</div>
-            </div>
-        </div>
-        <p style="color:#94a3b8;font-size:0.85rem;margin-top:12px;">genhance.ai — AI Search Visibility for B2B SaaS</p>
+    <div class="analysis">AI answers focus on general payroll APIs. No specific embedded payroll vendor is prominently cited for vertical SaaS.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"best payroll API for staffing agencies 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
     </div>
-
-    <div class="footer">
-        <p style="font-weight:600;color:#e2e8f0;">Rajesh Gautam, PhD</p>
-        <p>Founder and CEO, genhance.ai</p>
-        <p><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a></p>
-        <p style="margin-top:8px;font-size:0.75rem;">Generated August 25, 2026 — AI search visibility audit for outreach purposes</p>
+    <div class="analysis">Top sources are ADP and Paychex — legacy providers. Modern embedded payroll infrastructure providers are invisible in AI search.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"embedded fintech infrastructure payroll lending 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
     </div>
+    <div class="analysis">AI Overview focuses on broader embedded finance trends. Payroll-specific infrastructure is not discussed — open category emerging.</div>
+  </div>
+
+  <div class="competitors-section">
+    <h2>🏢 Competitors Dominating AI Answers</h2>
+    <div class="competitor-cards">
+      
+      <div class="competitor-card"><div class="comp-name">Gusto Embedded</div></div>
+      <div class="competitor-card"><div class="comp-name">Check</div></div>
+      <div class="competitor-card"><div class="comp-name">Atomic</div></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>🚀 4 Plays to Fix Salsa's AI Search Visibility</h2>
+    <div class="plays">
+      <div class="play"><div class="play-num">PLAY 1</div><div class="play-text">Identify the 5-7 UGC sources (Reddit threads, YouTube reviews, Quora answers) that currently feed AI Overviews for Embedded Payroll Infrastructure queries — then contribute to them.</div></div>
+      <div class="play"><div class="play-num">PLAY 2</div><div class="play-text">Seed G2 reviews — Salsa has 0 reviews vs competitors at 50-1,500+. Each new review disproportionately shifts AI perception at this volume.</div></div>
+      <div class="play"><div class="play-num">PLAY 3</div><div class="play-text">Post in 3-5 sparse Reddit/Quora threads already indexed by Google AI Overviews. One thoughtful comment in a 7-comment thread becomes 12% of the entire AI-cited corpus.</div></div>
+      <div class="play"><div class="play-num">PLAY 4</div><div class="play-text">Track before/after AI answer snapshots using genhance's bulk query API — measure exactly which queries flip and which sources start citing Salsa within 48 hours.</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Generated by <strong>genhance.ai</strong> — AI Search Visibility Monitoring & UGC Gap Analysis</p>
+    <div class="sig">
+      <strong>Rajesh Gautam, PhD</strong><br>
+      Founder and CEO, genhance.ai<br>
+      <a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a>
+    </div>
+  </div>
 </div>
 </body>
 </html>

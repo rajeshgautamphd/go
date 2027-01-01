@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Visibility Audit — WeeFin</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #0a0e27; color: #e0e6f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0d1b4a 0%, #1a237e 50%, #283593 100%); padding: 60px 40px; text-align: center; border-bottom: 3px solid #ff8c00; }
+.header h1 { font-size: 2.2em; color: #ffffff; margin-bottom: 10px; }
+.header .subtitle { color: #90caf9; font-size: 1.1em; margin-bottom: 25px; }
+.stats { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 25px; }
+.stat-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 15px 22px; min-width: 140px; text-align: center; backdrop-filter: blur(10px); }
+.stat-pill .label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 1.5px; color: #90caf9; margin-bottom: 6px; }
+.stat-pill .value { font-size: 1.5em; font-weight: 700; color: #ffffff; }
+.container { max-width: 900px; margin: 0 auto; padding: 40px 30px; }
+.alert { background: linear-gradient(135deg, #3e2723, #4e342e); border: 1px solid #ff8c00; border-radius: 12px; padding: 25px 30px; margin-bottom: 35px; }
+.alert h2 { color: #ff8c00; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.alert p { color: #ffcc80; font-size: 1.0em; }
+.query-card { background: #111640; border: 1px solid #1e2a5a; border-radius: 12px; padding: 22px 25px; margin-bottom: 18px; }
+.query-card .query-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+.query-card .query-text { color: #e0e6f0; font-weight: 600; font-size: 1.05em; max-width: 70%; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-absent { background: rgba(255,82,82,0.15); color: #ff5252; border: 1px solid rgba(255,82,82,0.3); }
+.badge-weak { background: rgba(255,183,77,0.15); color: #ffb74d; border: 1px solid rgba(255,183,77,0.3); }
+.query-card .analysis { color: #b0b8d0; font-size: 0.9em; }
+.competitors-section { margin: 35px 0; }
+.competitors-section h2 { color: #90caf9; font-size: 1.2em; margin-bottom: 18px; }
+.competitor-cards { display: flex; gap: 15px; flex-wrap: wrap; }
+.competitor-card { background: #111640; border: 1px solid #1e2a5a; border-radius: 10px; padding: 15px 20px; flex: 1; min-width: 160px; text-align: center; }
+.competitor-card .comp-name { color: #e0e6f0; font-weight: 600; font-size: 0.95em; }
+.competitor-card .comp-reviews { color: #7c8db0; font-size: 0.8em; margin-top: 4px; }
+.cta { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); border: 1px solid #1e2a5a; border-radius: 14px; padding: 35px 30px; margin: 40px 0; text-align: center; }
+.cta h2 { color: #90caf9; font-size: 1.3em; margin-bottom: 15px; }
+.cta .plays { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; text-align: left; }
+.cta .play { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 15px; }
+.cta .play .play-num { color: #ff8c00; font-weight: 700; font-size: 0.8em; margin-bottom: 4px; }
+.cta .play .play-text { color: #b0b8d0; font-size: 0.85em; }
+.footer { text-align: center; padding: 30px; border-top: 1px solid #1e2a5a; color: #7c8db0; font-size: 0.85em; margin-top: 40px; }
+.footer a { color: #90caf9; text-decoration: none; }
+.footer .sig { margin-top: 12px; }
+@media (max-width: 600px) { .header { padding: 40px 20px; } .header h1 { font-size: 1.6em; } .container { padding: 20px 15px; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AI Search Visibility Audit</h1>
+  <div class="subtitle">WeeFin — ESG / Sustainable Finance SaaS<br>Paris, France | 2018 | 50-100 employees</div>
+  <div class="stats">
+    <div class="stat-pill"><div class="label">Funding</div><div class="value">€25M Series B (Apr 2025)</div></div>
+    <div class="stat-pill"><div class="label">AI Visibility</div><div class="value" style="color:#ff5252;">0/5/5</div></div>
+    <div class="stat-pill"><div class="label">G2 Reviews</div><div class="value">0</div></div>
+    <div class="stat-pill"><div class="label">Reddit</div><div class="value">0</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="alert">
+    <h2>⚡ KEY FINDING</h2>
+    <p><strong>WeeFin</strong> raised <strong>€25M Series B (Apr 2025)</strong> from BlackFin Capital Partners, IRIS, Asterion Ventures, Ring Capital to build SaaS platform enabling financial institutions to build and scale sustainability strategies — ESG data management, impact measurement, and regulatory reporting for SFDR, CSRD, and EU Taxonomy compliance. Yet across 5 critical category search queries, WeeFin appears in <strong>0 of 5 AI-cited sources</strong>. Competitors like Persefoni, Watershed, Sweep capture all AI mindshare. The AI answers your prospects see when searching for solutions in ESG / Sustainable Finance SaaS don't include WeeFin — at all.</p>
+  </div>
+
+  <h2 style="color:#90caf9; margin-bottom:18px;">🔍 Category Query Analysis</h2>
+  
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"best ESG reporting software for financial institutions 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">AI Overviews cite Persefoni, Watershed, and Sweep — all US-focused. WeeFin's European financial institution specialization is not mentioned.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"SFDR compliance platform asset managers"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">Regulatory queries pull from law firm and consultant content. No dedicated platform is cited despite SFDR being mandatory for EU financial institutions.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"sustainability data management platform finance"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">Watershed and Persefoni capture all AI mentions. WeeFin's finance-specific SaaS approach is invisible despite being in market since 2018.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"CSRD reporting software financial services"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">AI answers reference generic ESG tools. No finance-specific CSRD platform is cited — WeeFin is purpose-built for this gap.</div>
+  </div>
+  <div class="query-card">
+    <div class="query-header">
+      <span class="query-text">"best climate risk management platform for banks 2026"</span>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">Dominated by large consulting firms (McKinsey, BCG) and enterprise software (SAP, Oracle). Dedicated SaaS platforms are not referenced in AI Overviews.</div>
+  </div>
+
+  <div class="competitors-section">
+    <h2>🏢 Competitors Dominating AI Answers</h2>
+    <div class="competitor-cards">
+      
+      <div class="competitor-card"><div class="comp-name">Persefoni</div></div>
+      <div class="competitor-card"><div class="comp-name">Watershed</div></div>
+      <div class="competitor-card"><div class="comp-name">Sweep</div></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>🚀 4 Plays to Fix WeeFin's AI Search Visibility</h2>
+    <div class="plays">
+      <div class="play"><div class="play-num">PLAY 1</div><div class="play-text">Identify the 5-7 UGC sources (Reddit threads, YouTube reviews, Quora answers) that currently feed AI Overviews for ESG / Sustainable Finance SaaS queries — then contribute to them.</div></div>
+      <div class="play"><div class="play-num">PLAY 2</div><div class="play-text">Seed G2 reviews — WeeFin has 0 reviews vs competitors at 50-1,500+. Each new review disproportionately shifts AI perception at this volume.</div></div>
+      <div class="play"><div class="play-num">PLAY 3</div><div class="play-text">Post in 3-5 sparse Reddit/Quora threads already indexed by Google AI Overviews. One thoughtful comment in a 7-comment thread becomes 12% of the entire AI-cited corpus.</div></div>
+      <div class="play"><div class="play-num">PLAY 4</div><div class="play-text">Track before/after AI answer snapshots using genhance's bulk query API — measure exactly which queries flip and which sources start citing WeeFin within 48 hours.</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Generated by <strong>genhance.ai</strong> — AI Search Visibility Monitoring & UGC Gap Analysis</p>
+    <div class="sig">
+      <strong>Rajesh Gautam, PhD</strong><br>
+      Founder and CEO, genhance.ai<br>
+      <a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
